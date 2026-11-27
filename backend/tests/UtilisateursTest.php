@@ -107,6 +107,26 @@ class UtilisateursTest extends ApiTestCaseCustom
         }
     }
 
+    public function testGestionnaireSeesBoursierWithBoursierRole(): void
+    {
+        // lue au démarrage du noyau, que le client redémarre à chaque requête
+        $_ENV['BOURSIER_ROLE'] = 'ROLE_GESTIONNAIRE';
+        try {
+            $client = $this->createClientWithCredentials('gestionnaire');
+            $client->request('GET', '/utilisateurs/beneficiaire');
+            $this->assertResponseIsSuccessful();
+            $this->assertArrayHasKey('boursier', $client->getResponse()->toArray());
+
+            // le renfort reste sous le rôle demandé
+            $client = $this->createClientWithCredentials('renfort');
+            $client->request('GET', '/utilisateurs/beneficiaire');
+            $this->assertResponseIsSuccessful();
+            $this->assertArrayNotHasKey('boursier', $client->getResponse()->toArray());
+        } finally {
+            unset($_ENV['BOURSIER_ROLE']);
+        }
+    }
+
     public function testBeneficiaireSeesOwnBoursier(): void
     {
         $client = $this->createClientWithCredentials('beneficiaire');
