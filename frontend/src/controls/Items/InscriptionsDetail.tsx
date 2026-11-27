@@ -9,7 +9,7 @@
  */
 
 import React from "react";
-import { Card, Collapse, Empty, Flex, theme, Timeline, Typography } from "antd";
+import { Card, Collapse, Empty, Flex, Tag, theme, Timeline, Typography } from "antd";
 import { StarFilled } from "@ant-design/icons";
 import { IInscription } from "@api";
 import { separerInscriptions } from "@lib/inscription";
@@ -23,6 +23,43 @@ function PeriodeInscription({ inscription }: { inscription: IInscription }): Rea
     <Typography.Text type="secondary" style={{ fontSize: token.fontSizeSM }}>
       {getLibellePeriode(inscription.debut, inscription.fin, "MMM")}
     </Typography.Text>
+  );
+}
+
+// niveau d'études fourni par le SI de scolarité, rien s'il n'est pas connu
+function NiveauInscription({
+  inscription,
+}: {
+  inscription: IInscription;
+}): React.ReactElement | null {
+  const niveau = inscription.formation?.niveau;
+  if (!niveau) {
+    return null;
+  }
+
+  return (
+    <Tag color="blue">
+      <span className="sr-only">Niveau d'études : </span>
+      {niveau}
+    </Tag>
+  );
+}
+
+// libellé de la formation suivi de son niveau d'études
+function FormationInscription({
+  inscription,
+  strong = false,
+}: {
+  inscription: IInscription;
+  strong?: boolean;
+}): React.ReactElement {
+  const { token } = theme.useToken();
+
+  return (
+    <Flex wrap gap={token.marginXS} align="center">
+      <Typography.Text strong={strong}>{inscription.formation?.libelle}</Typography.Text>
+      <NiveauInscription inscription={inscription} />
+    </Flex>
   );
 }
 
@@ -58,7 +95,7 @@ function InscriptionLigne({
         paddingInline: token.paddingMD,
       }}
     >
-      <Typography.Text strong={miseEnAvant}>{inscription.formation?.libelle}</Typography.Text>
+      <FormationInscription inscription={inscription} strong={miseEnAvant} />
       {afficherComposante && <ComposanteItem composanteId={inscription.formation?.composante} />}
       <Flex wrap gap={token.marginXS} align="baseline">
         {principale && (
@@ -144,7 +181,7 @@ export function InscriptionsDetail({ inscriptions }: InscriptionsDetailProps): R
                         <Flex vertical gap={token.marginSM}>
                           {groupe.inscriptions.map((inscription) => (
                             <Flex key={inscription["@id"]} vertical gap={token.marginXXS}>
-                              <Typography.Text>{inscription.formation?.libelle}</Typography.Text>
+                              <FormationInscription inscription={inscription} />
                               <Flex wrap align="center" gap={token.marginXS}>
                                 <ComposanteItem composanteId={inscription.formation?.composante} />
                                 <PeriodeInscription inscription={inscription} />

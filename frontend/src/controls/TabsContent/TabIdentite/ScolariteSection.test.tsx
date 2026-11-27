@@ -57,6 +57,20 @@ describe("ScolariteSection", () => {
     expect(screen.getByTestId("inscriptions-detail")).toHaveTextContent("0 inscriptions");
   });
 
+  it.each([
+    [true, "Oui"],
+    [false, "Non"],
+  ])("affiche le témoin boursier %s", (boursier, libelle) => {
+    rendre({ boursier });
+    expect(screen.getByText("Boursier")).toBeInTheDocument();
+    expect(screen.getByText(libelle)).toBeInTheDocument();
+  });
+
+  it("n'affiche pas le témoin boursier quand l'API ne le renvoie pas", () => {
+    rendre({ statutEtudiant: "Formation initiale" });
+    expect(screen.queryByText("Boursier")).not.toBeInTheDocument();
+  });
+
   it("affiche un skeleton pendant le chargement", () => {
     rendre({ numeroEtudiant: 12345678 }, true);
     expect(screen.getByRole("heading", { name: "Scolarité" })).toBeVisible();
