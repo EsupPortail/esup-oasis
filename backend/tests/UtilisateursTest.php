@@ -95,6 +95,27 @@ class UtilisateursTest extends ApiTestCaseCustom
         $this->assertContains('ROLE_ADMIN', $client->getResponse()->toArray()['roles']);
     }
 
+    public function testGestionnaireDoesNotSeeBoursierWithoutBoursierRole(): void
+    {
+        // BOURSIER_ROLE n'est pas renseigné en test : le témoin n'est renvoyé à personne d'autre que l'étudiant
+        foreach (['gestionnaire', 'renfort'] as $uid) {
+            $client = $this->createClientWithCredentials($uid);
+            $client->request('GET', '/utilisateurs/beneficiaire');
+
+            $this->assertResponseIsSuccessful();
+            $this->assertArrayNotHasKey('boursier', $client->getResponse()->toArray(), $uid);
+        }
+    }
+
+    public function testBeneficiaireSeesOwnBoursier(): void
+    {
+        $client = $this->createClientWithCredentials('beneficiaire');
+        $client->request('GET', '/utilisateurs/beneficiaire');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertArrayHasKey('boursier', $client->getResponse()->toArray());
+    }
+
     public function testAdminCanAddIntervenant(): void
     {
         $client = $this->createClientWithCredentials('admin');
