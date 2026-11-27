@@ -27,23 +27,29 @@ const finEnCours = dayjs().add(1, "year").toISOString();
 const debutPasse = dayjs().subtract(2, "year").toISOString();
 const finPasse = dayjs().subtract(1, "year").toISOString();
 
-function enCours(id: string, composante: string, libelle: string, principale: boolean) {
+function enCours(
+  id: string,
+  composante: string,
+  libelle: string,
+  principale: boolean,
+  niveau?: string,
+) {
   return {
     "@id": id,
     debut: debutEnCours,
     fin: finEnCours,
     principale,
-    formation: { composante, libelle },
+    formation: { composante, libelle, niveau },
   } as IInscription;
 }
 
-function passee(id: string, composante: string, libelle: string) {
+function passee(id: string, composante: string, libelle: string, niveau?: string) {
   return {
     "@id": id,
     debut: debutPasse,
     fin: finPasse,
     principale: false,
-    formation: { composante, libelle },
+    formation: { composante, libelle, niveau },
   } as IInscription;
 }
 
@@ -126,5 +132,28 @@ describe("InscriptionsDetail", () => {
     const debut = dayjs(debutPasse);
     const anneeDebut = debut.month() >= 7 ? debut.year() : debut.year() - 1;
     expect(await screen.findByText(`${anneeDebut}-${anneeDebut + 1}`)).toBeInTheDocument();
+  });
+
+  it("affiche le niveau d'études à côté de la formation", () => {
+    render(<InscriptionsDetail inscriptions={[enCours("/i/1", "/c/1", "Licence", true, "L3")]} />);
+
+    expect(screen.getByText("L3")).toBeInTheDocument();
+    expect(screen.getByText("Niveau d'études :")).toBeInTheDocument();
+  });
+
+  it("n'affiche rien quand le niveau d'études n'est pas connu", () => {
+    render(<InscriptionsDetail inscriptions={[enCours("/i/1", "/c/1", "Licence", true)]} />);
+
+    expect(screen.queryByText("Niveau d'études :")).not.toBeInTheDocument();
+  });
+
+  it("affiche le niveau d'études dans l'historique", async () => {
+    render(
+      <InscriptionsDetail inscriptions={[passee("/i/1", "/c/1", "Ancienne licence", "L1")]} />,
+    );
+
+    await userEvent.click(screen.getByText("Historique (1)"));
+
+    expect(await screen.findByText("L1")).toBeInTheDocument();
   });
 });
