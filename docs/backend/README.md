@@ -98,6 +98,8 @@ disponibles dans le fichier
 * **GOTENBERG_DSN** : URL de l'instance Gotenberg
 * **SI_SCOL** : implémentation à utiliser pour l'accès au SI de scol (cf la section sur
   les [connecteurs](connecteurs.md#personnalisation))
+* [OPTIONNEL] **BOURSIER_ROLE** : rôle minimum pour voir le témoin boursier, sur la fiche et dans le bilan
+  d'activité ; vide, il n'est pas affiché — cf. [Connecteurs](connecteurs.md#données-récupérées)
 * **APOGEE_USER** : utilisateur avec droits de lecture dans la base Apogée
 * **APOGEE_PWD** : mot de passe de l'utilisateur Apogée
 * **APOGEE_DB** : url de la base Apogée (`//serveur:port/SID`)
