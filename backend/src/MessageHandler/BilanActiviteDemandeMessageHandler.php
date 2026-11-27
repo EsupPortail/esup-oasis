@@ -18,6 +18,7 @@ use ApiPlatform\Metadata\IriConverterInterface;
 use App\ApiResource\Amenagement;
 use App\ApiResource\BeneficiaireProfil;
 use App\ApiResource\Inscription;
+use App\ApiResource\Utilisateur as UtilisateurResource;
 use App\Entity\Beneficiaire;
 use App\Entity\Bilan;
 use App\Entity\Fichier;
@@ -39,6 +40,7 @@ use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 use Exception;
 use Psr\Log\LoggerInterface;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Clock\ClockAwareTrait;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 use Symfony\Component\Messenger\Message\RedispatchMessage;
@@ -62,6 +64,7 @@ readonly class BilanActiviteDemandeMessageHandler
         private LoggerInterface $logger,
         private StorageProviderInterface $storageProvider,
         private MessageBusInterface $messageBus,
+        private Security $security,
     ) {
         $this->queryNameGenerator = new QueryNameGenerator();
     }
@@ -93,6 +96,11 @@ readonly class BilanActiviteDemandeMessageHandler
         $bilan = new BilanActivite();
         $bilan->debut = $bilanEntity->getDebut();
         $bilan->fin = $bilanEntity->getFin();
+        // généré hors requête : la colonne suit les droits de la personne qui a demandé le bilan
+        $bilan->avecBoursier = $this->security->isGrantedForUser(
+            $bilanEntity->getDemandeur(),
+            UtilisateurResource::VOIR_BOURSIER,
+        );
         $this->initBeneficiaires($utilisateursConcernes, $bilan);
 
         /**
@@ -227,6 +235,7 @@ readonly class BilanActiviteDemandeMessageHandler
             };
 
             $user->regimeInscription = $utilisateur->getStatutEtudiant();
+            $user->boursier = $utilisateur->isBoursier();
 
             $beneficiaires = $utilisateur->getBeneficiairesParIntervalle($bilan->debut, $bilan->fin);
             if (count($beneficiaires) > 0) {

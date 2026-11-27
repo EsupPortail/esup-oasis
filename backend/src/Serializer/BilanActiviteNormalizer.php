@@ -64,7 +64,12 @@ class BilanActiviteNormalizer implements NormalizerInterface
         $typesAideHumaine = array_filter($types, fn($type) => $type->aideHumaine);
         $typesExamens = array_filter($types, fn($type) => $type->examens);
 
-        $entetes = $this->entetes($typesPedagogiques, $typesAideHumaine, $typesExamens);
+        $entetes = $this->entetes(
+            $typesPedagogiques,
+            $typesAideHumaine,
+            $typesExamens,
+            $bilanActivite->avecBoursier,
+        );
         $lines[] = $entetes[0]; //codes
         $lines[] = $entetes[1]; //libellés
 
@@ -85,6 +90,7 @@ class BilanActiviteNormalizer implements NormalizerInterface
                     $typesAideHumaine,
                     $examens,
                     $typesExamens,
+                    $bilanActivite->avecBoursier,
                 );
             }
         }
@@ -119,6 +125,7 @@ class BilanActiviteNormalizer implements NormalizerInterface
      * @param array $typesAideHumaine
      * @param array $examens
      * @param array $typesExamens
+     * @param bool $avecBoursier
      * @return array
      */
     protected function ligneProfil(
@@ -130,6 +137,7 @@ class BilanActiviteNormalizer implements NormalizerInterface
         array $typesAideHumaine,
         array $examens,
         array $typesExamens,
+        bool $avecBoursier = false,
     ): array {
         $ligne = [
             $beneficiaire->numero,
@@ -137,6 +145,8 @@ class BilanActiviteNormalizer implements NormalizerInterface
             $profil->profil->libelle,
             $beneficiaire->anneeNaissance,
             $beneficiaire->sexe,
+            // comme l'API : un témoin jamais lu dans le SI de scolarité vaut non
+            ...($avecBoursier ? [$beneficiaire->boursier ? 'oui' : 'non'] : []),
             $beneficiaire->derniereInscription?->formation->composante->libelle,
             $beneficiaire->regimeInscription,
             '', //apprentissage/contrat pro
@@ -193,10 +203,15 @@ class BilanActiviteNormalizer implements NormalizerInterface
      * @param array $typesPedagogiques
      * @param array $typesAideHumaine
      * @param array $typesExamens
+     * @param bool $avecBoursier
      * @return array
      */
-    protected function entetes(array $typesPedagogiques, array $typesAideHumaine, array $typesExamens): array
-    {
+    protected function entetes(
+        array $typesPedagogiques,
+        array $typesAideHumaine,
+        array $typesExamens,
+        bool $avecBoursier = false,
+    ): array {
         /**
          * Ligne d'entête
          */
@@ -206,6 +221,7 @@ class BilanActiviteNormalizer implements NormalizerInterface
             'profil',
             'an',
             'sexe',
+            ...($avecBoursier ? ['boursier'] : []),
             'composante',
             'typfrmn',
             'apprentissage/contrat pro',
@@ -226,6 +242,7 @@ class BilanActiviteNormalizer implements NormalizerInterface
             'profil',
             'Année de naissance',
             'sexe',
+            ...($avecBoursier ? ['Boursier'] : []),
             'composante',
             'Type de formation',
             'apprentissage/contrat pro',
