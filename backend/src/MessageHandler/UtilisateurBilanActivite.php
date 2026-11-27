@@ -28,6 +28,8 @@ class UtilisateurBilanActivite
 
     public ?string $regimeInscription;
 
+    public ?bool $boursier = null;
+
     /**
      * @var BeneficiaireProfil[]
      */

@@ -65,6 +65,10 @@ class BilanActiviteNormalizer implements NormalizerInterface
         $typesExamens = array_filter($types, fn($type) => $type->examens);
 
         $entetes = $this->entetes($typesPedagogiques, $typesAideHumaine, $typesExamens);
+        if ($bilanActivite->avecBoursier) {
+            $entetes[0] = $this->apresSexe($entetes[0], 'boursier');
+            $entetes[1] = $this->apresSexe($entetes[1], 'Boursier');
+        }
         $lines[] = $entetes[0]; //codes
         $lines[] = $entetes[1]; //libellés
 
@@ -76,7 +80,7 @@ class BilanActiviteNormalizer implements NormalizerInterface
                 $this->idsTypesAmenagementsParCategorie($beneficiaire->amenagements);
 
             foreach ($beneficiaire->profils as $profil) {
-                $lines[] = $this->ligneProfil(
+                $ligne = $this->ligneProfil(
                     $beneficiaire,
                     $profil,
                     $pedagogiques,
@@ -86,10 +90,23 @@ class BilanActiviteNormalizer implements NormalizerInterface
                     $examens,
                     $typesExamens,
                 );
+                $lines[] = match ($bilanActivite->avecBoursier) {
+                    // comme l'API : un témoin jamais lu dans le SI de scolarité vaut N
+                    true => $this->apresSexe($ligne, $beneficiaire->boursier ? 'O' : 'N'),
+                    false => $ligne,
+                };
             }
         }
 
         return $lines;
+    }
+
+    // la colonne « Boursier » se place entre « sexe » et « composante », cinquième et sixième colonnes
+    private function apresSexe(array $ligne, string $valeur): array
+    {
+        array_splice($ligne, 5, 0, [$valeur]);
+
+        return $ligne;
     }
 
     protected function idsTypesAmenagementsParCategorie(array $amenagements): array

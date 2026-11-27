@@ -19,6 +19,9 @@ class BilanActivite
     public DateTimeInterface $debut;
     public DateTimeInterface $fin;
 
+    // colonne « Boursier », selon BOURSIER_ROLE et le demandeur du bilan
+    public bool $avecBoursier = false;
+
     /**
      * @var array<UtilisateurBilanActivite>
      */
