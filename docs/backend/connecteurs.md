@@ -44,7 +44,10 @@ Oasis récupère actuellement dans Apogée :
       libellé de diplôme, niveau LMD (**basé sur une table locale !** ) (table `formation`)
     * inscription d'un étudiant à une formation pour une période donnée (table `inscription` - les début et fin de
       période sont figées au 01/09 et 31/08 de l'année universitaire)
-    * statut boursier (déprécié, plus montré dans l'interface)
+    * statut boursier : affiché sur la fiche et dans le bilan d'activité à partir du rôle donné par `BOURSIER_ROLE`
+      (`ROLE_ADMIN`, `ROLE_GESTIONNAIRE` pour les chargés d'accompagnement, `ROLE_PLANIFICATEUR` renforts compris, ou
+      `ROLE_USER` pour tous). À n'activer que si la requête renvoie le témoin (`TEM_BRS_IAA`) : sinon tous les
+      étudiants apparaissent non boursiers
     * régime d'inscription
 * des données personnelles complémentaires non présentes dans l'annuaire :
     * numéro de téléphone perso
