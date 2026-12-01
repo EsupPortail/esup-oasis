@@ -95,6 +95,47 @@ class UtilisateursTest extends ApiTestCaseCustom
         $this->assertContains('ROLE_ADMIN', $client->getResponse()->toArray()['roles']);
     }
 
+    public function testGestionnaireDoesNotSeeBoursierWithoutBoursierRole(): void
+    {
+        // BOURSIER_ROLE n'est pas renseigné en test : le témoin n'est renvoyé à personne d'autre que l'étudiant
+        foreach (['gestionnaire', 'renfort'] as $uid) {
+            $client = $this->createClientWithCredentials($uid);
+            $client->request('GET', '/utilisateurs/beneficiaire');
+
+            $this->assertResponseIsSuccessful();
+            $this->assertArrayNotHasKey('boursier', $client->getResponse()->toArray(), $uid);
+        }
+    }
+
+    public function testGestionnaireSeesBoursierWithBoursierRole(): void
+    {
+        // lue au démarrage du noyau, que le client redémarre à chaque requête
+        $_ENV['BOURSIER_ROLE'] = 'ROLE_GESTIONNAIRE';
+        try {
+            $client = $this->createClientWithCredentials('gestionnaire');
+            $client->request('GET', '/utilisateurs/beneficiaire');
+            $this->assertResponseIsSuccessful();
+            $this->assertArrayHasKey('boursier', $client->getResponse()->toArray());
+
+            // le renfort reste sous le rôle demandé
+            $client = $this->createClientWithCredentials('renfort');
+            $client->request('GET', '/utilisateurs/beneficiaire');
+            $this->assertResponseIsSuccessful();
+            $this->assertArrayNotHasKey('boursier', $client->getResponse()->toArray());
+        } finally {
+            unset($_ENV['BOURSIER_ROLE']);
+        }
+    }
+
+    public function testBeneficiaireSeesOwnBoursier(): void
+    {
+        $client = $this->createClientWithCredentials('beneficiaire');
+        $client->request('GET', '/utilisateurs/beneficiaire');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertArrayHasKey('boursier', $client->getResponse()->toArray());
+    }
+
     public function testAdminCanAddIntervenant(): void
     {
         $client = $this->createClientWithCredentials('admin');

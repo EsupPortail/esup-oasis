@@ -34,6 +34,12 @@ export const ScolariteSection: React.FC<ScolariteSectionProps> = ({ utilisateur,
           <Descriptions.Item label="Régime d'inscription">
             {utilisateur?.statutEtudiant}
           </Descriptions.Item>
+          {utilisateur.boursier !== undefined && (
+            // l'API n'envoie le champ qu'aux rôles choisis par l'établissement et à l'étudiant lui-même
+            <Descriptions.Item label="Boursier">
+              {utilisateur.boursier ? "Oui" : "Non"}
+            </Descriptions.Item>
+          )}
           <Descriptions.Item label="Inscriptions" styles={{ label: { width: 200 } }}>
             <h3 className="sr-only">Inscriptions</h3>
             <InscriptionsDetail inscriptions={utilisateur.inscriptions} />
