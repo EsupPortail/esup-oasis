@@ -106,12 +106,13 @@ class TauxHoraire
         return $this;
     }
 
-    public function estActif(): bool
+    public function estActif(?DateTimeInterface $date = null): bool
     {
-        $now = $this->now();
-        if ($this->getDebut() <= $now && (null === $this->getFin() || $now < $this->getFin())) {
-            return true;
-        }
-        return false;
+        $dateJour = ($date ?? $this->now())->format('Y-m-d');
+
+        return (
+            $this->getDebut()->format('Y-m-d') <= $dateJour
+            && (null === $this->getFin() || $dateJour <= $this->getFin()->format('Y-m-d'))
+        );
     }
 }
