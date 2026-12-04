@@ -96,12 +96,12 @@ class TauxHorairesTest extends ApiTestCaseCustom
     public function testFilterByDate(): void
     {
         $client = $this->createClientWithCredentials('admin');
-        
+
         // Taux 1 for TypeEvenement 1 exists in fixtures, let's find its dates
         $client->request('GET', '/types_evenements/1/taux/1');
         $data = $client->getResponse()->toArray();
         $debut = $data['debut'];
-        
+
         $client->request('GET', '/types_evenements/1/taux?date=' . urlencode($debut));
         $this->assertResponseIsSuccessful();
         $this->assertJsonContains([
@@ -134,5 +134,38 @@ class TauxHorairesTest extends ApiTestCaseCustom
         ]);
 
         $this->assertResponseStatusCodeSame(Response::HTTP_UNPROCESSABLE_ENTITY);
+    }
+
+    public function testOverlapOnSameEndAndStartDateIsRejected(): void
+    {
+        $client = $this->createClientWithCredentials('admin');
+        $client->request('POST', '/types_evenements/2/taux', [
+            'json' => [
+                'montant' => '12.00',
+                'debut' => '2022-01-01',
+                'fin' => '2022-12-31',
+            ],
+        ]);
+        $this->assertResponseStatusCodeSame(Response::HTTP_CREATED);
+
+        // Chevauchement sur le 2022-12-31 (fin incluse) -> 422
+        $client->request('POST', '/types_evenements/2/taux', [
+            'json' => [
+                'montant' => '13.00',
+                'debut' => '2022-12-31',
+                'fin' => '2023-12-31',
+            ],
+        ]);
+        $this->assertResponseStatusCodeSame(Response::HTTP_UNPROCESSABLE_ENTITY);
+
+        // Taux consécutif dès le lendemain -> 201
+        $client->request('POST', '/types_evenements/2/taux', [
+            'json' => [
+                'montant' => '13.00',
+                'debut' => '2023-01-01',
+                'fin' => '2023-12-31',
+            ],
+        ]);
+        $this->assertResponseStatusCodeSame(Response::HTTP_CREATED);
     }
 }

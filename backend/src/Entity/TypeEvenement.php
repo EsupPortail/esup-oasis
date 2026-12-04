@@ -263,15 +263,16 @@ class TypeEvenement
 
     /**
      * @param DateTimeInterface|null $date
-     * @return null
+     * @return ?TauxHoraire
      */
     public function getTauxHoraireActifPourDate(?DateTimeInterface $date): ?TauxHoraire
     {
+        if (null === $date) {
+            return null;
+        }
+
         foreach ($this->getTauxHoraires() as $tauxHoraire) {
-            if (
-                $tauxHoraire->getDebut() <= $date
-                && (null === $tauxHoraire->getFin() || $date <= $tauxHoraire->getFin())
-            ) {
+            if ($tauxHoraire->estActif($date)) {
                 return $tauxHoraire;
             }
         }
