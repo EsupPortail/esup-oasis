@@ -37,7 +37,8 @@ class AjouterInterventionForfaitVoter extends Voter
      * @param string $attribute
      * @param mixed $subject
      * @param TokenInterface $token
-     * @param Vote|null $vote* @return bool
+     * @param Vote|null $vote * @return bool
+     * @return bool
      */
     protected function voteOnAttribute(
         string $attribute,
@@ -53,6 +54,7 @@ class AjouterInterventionForfaitVoter extends Voter
             return false;
         }
 
+        //devrait être de la validation
         if ($subject->periode->butoir->format('Ymd') < $this->now()->format('Ymd')) {
             return false;
         }

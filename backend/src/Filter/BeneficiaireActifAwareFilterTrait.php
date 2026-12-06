@@ -25,7 +25,12 @@ trait BeneficiaireActifAwareFilterTrait
         QueryNameGeneratorInterface $queryNameGenerator,
         string $utilisateurAlias,
     ): string {
-        $bAlias = $queryNameGenerator->generateJoinAlias('beneficiaires');
+        $bAlias = QueryBuilderJoinHelper::addJoinOnce(
+            $queryBuilder,
+            $queryNameGenerator,
+            $utilisateurAlias,
+            'beneficiaires',
+        );
         $nowParam = $queryNameGenerator->generateParameterName('now');
         $withCondition =
             ':'
@@ -41,7 +46,6 @@ trait BeneficiaireActifAwareFilterTrait
             . '.fin is null)';
 
         $queryBuilder
-            ->join($utilisateurAlias . '.beneficiaires', $bAlias)
             ->andWhere($withCondition)
             ->setParameter($nowParam, $this->now());
 

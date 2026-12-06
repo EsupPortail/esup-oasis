@@ -16,7 +16,6 @@ use ApiPlatform\Doctrine\Orm\Filter\AbstractFilter;
 use ApiPlatform\Doctrine\Orm\Util\QueryNameGeneratorInterface;
 use ApiPlatform\Metadata\Operation;
 use App\Entity\Amenagement;
-use Doctrine\ORM\Query\Expr\Join;
 use Doctrine\ORM\QueryBuilder;
 use Override;
 use Symfony\Component\Clock\ClockAwareTrait;
@@ -49,7 +48,12 @@ class AmenagementBeneficiaireActifFilter extends AbstractFilter
         }
 
         $alias = $queryBuilder->getRootAliases()[0];
-        $benefAlias = $queryNameGenerator->generateJoinAlias('beneficiaires');
+        $benefAlias = QueryBuilderJoinHelper::addJoinOnce(
+            $queryBuilder,
+            $queryNameGenerator,
+            $alias,
+            'beneficiaires',
+        );
         $nowParam = $queryNameGenerator->generateParameterName('now');
 
         $withCondition =
@@ -64,7 +68,7 @@ class AmenagementBeneficiaireActifFilter extends AbstractFilter
             . '.fin or '
             . $benefAlias
             . '.fin is null)';
-        $queryBuilder->join($alias . '.beneficiaires', $benefAlias, Join::WITH, $withCondition)->setParameter(
+        $queryBuilder->andWhere($withCondition)->setParameter(
             $nowParam,
             $this->now(),
         );

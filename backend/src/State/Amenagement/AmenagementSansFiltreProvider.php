@@ -45,9 +45,17 @@ class AmenagementSansFiltreProvider implements ProviderInterface
 
             //preload
             $context['filters'][PreloadAssociationsFilter::PROPERTY] = [
-                'beneficiaires' => ['sourceEntity' => 'root', 'relationName' => 'beneficiaires'],
-                'beneficiaireUtilisateur' => ['sourceEntity' => 'beneficiaires', 'relationName' => 'utilisateur'],
-                'intervenant' => ['sourceEntity' => 'beneficiaireUtilisateur', 'relationName' => 'intervenant'],
+                'beneficiaires' => ['sourceEntity' => 'root', 'relationName' => 'beneficiaires', 'reuseJoin' => true],
+                'beneficiaireUtilisateur' => [
+                    'sourceEntity' => 'beneficiaires',
+                    'relationName' => 'utilisateur',
+                    'reuseJoin' => true,
+                ],
+                'intervenant' => [
+                    'sourceEntity' => 'beneficiaireUtilisateur',
+                    'relationName' => 'intervenant',
+                    'reuseJoin' => true,
+                ],
             ];
 
             // les renforts ne voient que les aménagements d'aide humaine !

@@ -17,6 +17,7 @@ namespace App\Filter;
 use ApiPlatform\Doctrine\Orm\Filter\AbstractFilter;
 use ApiPlatform\Doctrine\Orm\Util\QueryNameGeneratorInterface;
 use ApiPlatform\Metadata\Operation;
+use Doctrine\ORM\Query\Expr\Join;
 use Doctrine\ORM\QueryBuilder;
 
 class PreloadAssociationsFilter extends AbstractFilter
@@ -77,20 +78,33 @@ class PreloadAssociationsFilter extends AbstractFilter
             if (!$metadata->hasAssociation($relationName)) {
                 continue;
             }
-            $aliases[$associationName] = $queryNameGenerator->generateJoinAlias($associationName);
             $entityClasses[$associationName] = $metadata->getAssociationTargetClass($relationName);
-            if (($association['joinType'] ?? 'LEFT') === 'LEFT') {
-                $queryBuilder->leftJoin(
-                    $aliases[$sourceEntity] . '.' . $relationName,
-                    $aliases[$associationName],
+            $joinType = ($association['joinType'] ?? 'LEFT') === 'LEFT' ? Join::LEFT_JOIN : Join::INNER_JOIN;
+
+            if (($association['reuseJoin'] ?? false) === true) {
+                $aliases[$associationName] = QueryBuilderJoinHelper::addJoinOnce(
+                    $queryBuilder,
+                    $queryNameGenerator,
+                    $aliases[$sourceEntity],
+                    $relationName,
+                    $joinType,
                 );
+                QueryBuilderJoinHelper::addSelectOnce($queryBuilder, $aliases[$associationName]);
             } else {
-                $queryBuilder->innerJoin(
-                    $aliases[$sourceEntity] . '.' . $relationName,
-                    $aliases[$associationName],
-                );
+                $aliases[$associationName] = $queryNameGenerator->generateJoinAlias($associationName);
+                if (Join::LEFT_JOIN === $joinType) {
+                    $queryBuilder->leftJoin(
+                        $aliases[$sourceEntity] . '.' . $relationName,
+                        $aliases[$associationName],
+                    );
+                } else {
+                    $queryBuilder->innerJoin(
+                        $aliases[$sourceEntity] . '.' . $relationName,
+                        $aliases[$associationName],
+                    );
+                }
+                $queryBuilder->addSelect($aliases[$associationName]);
             }
-            $queryBuilder->addSelect($aliases[$associationName]);
         }
 
         return;

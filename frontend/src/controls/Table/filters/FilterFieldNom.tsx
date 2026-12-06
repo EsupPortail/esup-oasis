@@ -7,7 +7,7 @@
  * @author Julien Lemonnier <julien.lemonnier@u-bordeaux.fr>
  */
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Col, Input } from "antd";
 import { FiltreAmenagement } from "@controls/Table/AmenagementTableLayout";
 
@@ -16,7 +16,41 @@ interface FilterFieldNomProps {
   setFiltreAmenagement: React.Dispatch<React.SetStateAction<FiltreAmenagement>>;
 }
 
+const NOM_DEBOUNCE_MS = 350;
+
 export function FilterFieldNom({ filtreAmenagement, setFiltreAmenagement }: FilterFieldNomProps) {
+  const [inputValue, setInputValue] = useState(filtreAmenagement.nom ?? "");
+
+  useEffect(() => {
+    setInputValue(filtreAmenagement.nom ?? "");
+  }, [filtreAmenagement.nom]);
+
+  useEffect(() => {
+    const currentFilterValue = filtreAmenagement.nom ?? "";
+    if (inputValue === currentFilterValue) {
+      return;
+    }
+
+    if (inputValue === "") {
+      setFiltreAmenagement((prev) => ({
+        ...prev,
+        nom: "",
+        page: 1,
+      }));
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      setFiltreAmenagement((prev) => ({
+        ...prev,
+        nom: inputValue,
+        page: 1,
+      }));
+    }, NOM_DEBOUNCE_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [inputValue, filtreAmenagement.nom, setFiltreAmenagement]);
+
   return (
     <>
       <Col xs={24} sm={24} md={6}>
@@ -26,13 +60,9 @@ export function FilterFieldNom({ filtreAmenagement, setFiltreAmenagement }: Filt
         <Input
           allowClear
           placeholder="Nom du bénéficiaire"
-          value={filtreAmenagement.nom}
+          value={inputValue}
           onChange={(e) => {
-            setFiltreAmenagement((prev) => ({
-              ...prev,
-              nom: e.target.value,
-              page: 1,
-            }));
+            setInputValue(e.target.value);
           }}
         />
       </Col>
