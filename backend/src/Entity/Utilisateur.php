@@ -1043,16 +1043,9 @@ class Utilisateur implements UserInterface
             if ($avis->estActif($pourDate)) {
                 return AvisEse::ETAT_EN_COURS;
             }
-            if ($avis->estEnCours($pourDate) && $avis->estEnAttente()) {
-                return AvisEse::ETAT_EN_ATTENTE;
-            }
-        }
-        //rien en cours...est-ce qu'on a un ancien avis?
-        if ($this->getAvisEse()->count() > 0) {
-            return AvisEse::ETAT_EN_ATTENTE;
         }
 
-        return AvisEse::ETAT_AUCUN;
+        return $this->getAvisEse()->isEmpty() ? AvisEse::ETAT_AUCUN : AvisEse::ETAT_EN_ATTENTE;
     }
 
     public function getDerniereInscription(): ?Inscription

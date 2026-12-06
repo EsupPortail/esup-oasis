@@ -462,7 +462,7 @@ final class Utilisateur
         get {
             $prop = new ReflectionProperty(self::class, 'etatAvisEse');
             if (!$prop->isInitialized($this) && $this->entity !== null) {
-                $this->etatAvisEse = $this->entity->getEtatAvisEse() ?? '';
+                $this->etatAvisEse = $this->entity->getEtatAvisEseCalcule();
             }
             return $this->etatAvisEse;
         }

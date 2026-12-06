@@ -170,9 +170,9 @@ export default function BeneficiaireTable() {
 
   // Synchronisation une fois les préférences chargées : point de vérité pour session + favori
   useEffect(() => {
-    if (!preferencesChargees) return;
+    if (!preferencesChargees || searchParams.has("filtreType")) return;
 
-    if (sessionEnabled && hadSessionFilter.current && searchParams.get("filtreType") === null) {
+    if (sessionEnabled && hadSessionFilter.current) {
       try {
         const stored = sessionStorage.getItem(SESSION_KEY_FILTRE_BENEFICIAIRE);
         if (stored) {

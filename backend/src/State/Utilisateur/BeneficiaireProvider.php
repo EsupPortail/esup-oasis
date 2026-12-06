@@ -101,7 +101,19 @@ readonly class BeneficiaireProvider implements ProviderInterface
             $userIds[] = $resource->uid;
         }
 
-        $this->utilisateurRepository->preload($userIds, $associations);
+        if ($userIds !== []) {
+            $this->utilisateurRepository->preload($userIds, $associations);
+            $this->utilisateurRepository->preload($userIds, [
+                'avisEse' => [
+                    'sourceEntity' => 'root',
+                    'relationName' => 'avisEse',
+                ],
+                'fichierAvisEse' => [
+                    'sourceEntity' => 'avisEse',
+                    'relationName' => 'fichier',
+                ],
+            ]);
+        }
 
         return $paginator;
     }

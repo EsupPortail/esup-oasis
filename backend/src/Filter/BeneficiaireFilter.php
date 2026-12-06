@@ -73,6 +73,17 @@ class BeneficiaireFilter extends AbstractFilter
                 $beneficiaireAlias,
             );
             $queryBuilder->setParameter($nowParam, $value['date']);
+
+            $avecAccompagnement = match ($context['filters']['beneficiaires.avecAccompagnement'] ?? null) {
+                true, 'true', '1', 1 => true,
+                false, 'false', '0', 0 => false,
+                default => null,
+            };
+            if ($avecAccompagnement !== null) {
+                $accompagnementParam = $queryNameGenerator->generateParameterName('avecAccompagnement');
+                $withCondition .= " and $beneficiaireAlias.avecAccompagnement = :$accompagnementParam";
+                $queryBuilder->setParameter($accompagnementParam, $avecAccompagnement);
+            }
         } else {
             if ($value['avant'] ?? false) {
                 $avantParam = $queryNameGenerator->generateParameterName('avant');

@@ -16,7 +16,6 @@ use App\ApiResource\Evenement as EvenementResource;
 use App\ApiResource\TableauDeBord;
 use App\ApiResource\TypeEquipement;
 use App\ApiResource\Utilisateur;
-use App\Entity\AvisEse;
 use App\Entity\DecisionAmenagementExamens;
 use App\Entity\Evenement;
 use App\Entity\ProfilBeneficiaire;
@@ -299,9 +298,7 @@ class EvenementManager
             $now,
             ProfilBeneficiaire::A_DETERMINER,
         );
-        $tdb->nbAvisEseEnAttente = $this->utilisateurRepository->count([
-            'etatAvisEse' => AvisEse::ETAT_EN_ATTENTE,
-        ]);
+        $tdb->nbAvisEseEnAttente = $this->beneficiaireRepository->countActifsAvecAvisEseEnAttente($now);
 
         //décisions
         $bornesAnnee = $this->bornesAnneeDuJour($now);

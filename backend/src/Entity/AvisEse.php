@@ -140,8 +140,15 @@ class AvisEse
 
     public function estEnCours($pourDate = null): bool
     {
-        $now = $pourDate !== null ? $pourDate : $this->now();
-        return $now >= $this->getDebut() && (null === $this->getFin() || $now <= $this->getFin());
+        $debut = $this->getDebut();
+        $fin = $this->getFin();
+        if ($pourDate !== null) {
+            return $debut !== null && $pourDate >= $debut && ($fin === null || $pourDate <= $fin);
+        }
+
+        $jour = $this->now()->format('Y-m-d');
+        return $debut !== null && $debut->format('Y-m-d') <= $jour
+            && ($fin === null || $fin->format('Y-m-d') > $jour);
     }
 
     public function estEnAttente(): bool
