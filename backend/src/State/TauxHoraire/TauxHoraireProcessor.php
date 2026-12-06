@@ -98,11 +98,16 @@ readonly class TauxHoraireProcessor implements ProcessorInterface
 
     private function chevauchement(\App\Entity\TauxHoraire $t1, \App\Entity\TauxHoraire $t2): bool
     {
+        $debut1 = $t1->getDebut()->format('Y-m-d');
+        $fin1 = $t1->getFin()?->format('Y-m-d');
+        $debut2 = $t2->getDebut()->format('Y-m-d');
+        $fin2 = $t2->getFin()?->format('Y-m-d');
+
         return (
-            $t1->getDebut() >= $t2->getDebut()
-            && ($t1->getDebut() < $t2->getFin() || null === $t2->getFin())
-            || $t2->getDebut() >= $t1->getDebut()
-            && ($t2->getDebut() < $t1->getFin() || null === $t1->getFin())
+            $debut1 >= $debut2
+            && (null === $fin2 || $debut1 <= $fin2)
+            || $debut2 >= $debut1
+            && (null === $fin1 || $debut2 <= $fin1)
         );
     }
 }
