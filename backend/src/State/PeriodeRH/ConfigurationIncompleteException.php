@@ -12,6 +12,6 @@
 
 namespace App\State\PeriodeRH;
 
-use Exception;
+use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
 
-class ConfigurationIncompleteException extends Exception {}
+class ConfigurationIncompleteException extends UnprocessableEntityHttpException {}
