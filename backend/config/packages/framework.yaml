@@ -19,9 +19,23 @@ framework:
   php_errors:
     log: true
 
-    #Proxy!
+  #Proxy!
   trusted_proxies: '127.0.0.1,REMOTE_ADDR'
   trusted_headers: [ 'x-forwarded-proto', 'x-forwarded-host', 'x-forwarded-port', 'x-forwarded-prefix' ]
+
+  exceptions:
+    Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException:
+      log_level: notice
+    Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException:
+      log_level: info
+    ApiPlatform\Validator\Exception\ValidationException:
+      log_level: info
+    ApiPlatform\Metadata\Exception\ItemNotFoundException:
+      log_level: info
+    ApiPlatform\Metadata\Exception\InvalidArgumentException:
+      log_level: warning
+    Symfony\Component\Serializer\Exception\ExceptionInterface:
+      log_level: warning
 
 when@test:
   framework:
