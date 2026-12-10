@@ -50,7 +50,7 @@ Les montants présentés dans les services faits et le bilan financier sont calc
 L'entrée **Bilans** est accessible depuis le menu utilisateur (en haut à droite) pour les gestionnaires et les
 administrateurs.
 
-<!-- ![Écran des bilans et suivis d'activité](images/bilans-activite.png) -->
+![Écran des bilans et suivis d'activité](images/bilans-activite.png)
 
 ### Suivis accessibles aux gestionnaires et administrateurs
 
@@ -64,7 +64,8 @@ administrateurs.
 * **Services faits (RH)** : consultation par période RH envoyée de l'état complet des heures (événements +
   interventions au forfait), taux horaires et montants chargés, avec **export CSV et édition PDF** destinés au service
   paie.
-* **Bilan financier d'aide humaine** : synthèse financière consolidée par intervenant et par période RH sur un intervalle
+* **Bilan financier d'aide humaine** : synthèse financière consolidée par intervenant et par période RH sur un
+  intervalle
   de dates (filtrable par profil bénéficiaire), exportable au format **CSV**.
 * **Bilan d'activité du service** : génération **asynchrone** d'un fichier **CSV** consolidant les bénéficiaires et
   leurs aménagements/activités sur une période donnée, filtrable par gestionnaires, profils, composantes et formations.
@@ -72,11 +73,11 @@ administrateurs.
 
 ## Récapitulatif des exports disponibles
 
-| Export / Bilan | Accès | Formats | Remarques |
-|---|---|---|---|
-| **Services faits RH** (par période) | Administrateur | CSV, PDF | Disponible une fois la période RH envoyée |
-| **Services faits personnels** | Intervenant, Renfort | Écran (détail) | Onglets *En cours* et *Historique* |
-| **Bilan financier d'aide humaine** | Administrateur | CSV | Filtrable par période et profil bénéficiaire |
-| **Bilan d'activité du service** | Administrateur | CSV | Génération asynchrone, filtres multicritères |
-| **Suivi d'activité bénéficiaires / intervenants** | Gestionnaire, Admin | Tableau / CSV | Filtrable par période, campus, type, profil |
-| **Exports des listes** (bénéficiaires, aménagements, demandes, intervenants) | Selon droits de la liste | CSV | Respecte les filtres actifs et (pour bénéficiaires) les colonnes personnalisées |
+| Export / Bilan                                                               | Accès                    | Formats        | Remarques                                                                       |
+|------------------------------------------------------------------------------|--------------------------|----------------|---------------------------------------------------------------------------------|
+| **Services faits RH** (par période)                                          | Administrateur           | CSV, PDF       | Disponible une fois la période RH envoyée                                       |
+| **Services faits personnels**                                                | Intervenant, Renfort     | Écran (détail) | Onglets *En cours* et *Historique*                                              |
+| **Bilan financier d'aide humaine**                                           | Administrateur           | CSV            | Filtrable par période et profil bénéficiaire                                    |
+| **Bilan d'activité du service**                                              | Administrateur           | CSV            | Génération asynchrone, filtres multicritères                                    |
+| **Suivi d'activité bénéficiaires / intervenants**                            | Gestionnaire, Admin      | Tableau / CSV  | Filtrable par période, campus, type, profil                                     |
+| **Exports des listes** (bénéficiaires, aménagements, demandes, intervenants) | Selon droits de la liste | CSV            | Respecte les filtres actifs et (pour bénéficiaires) les colonnes personnalisées |

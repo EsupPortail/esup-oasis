@@ -6,7 +6,8 @@ bénéficiaire.
 
 > Ce module est optionnel : il peut être masqué si votre établissement ne gère pas les demandes dans Oasis (cf.
 > `REACT_APP_GERER_DEMANDES` dans la [configuration frontend](../frontend/variables.md)).
-> La structure des questionnaires est paramétrée côté serveur (cf. [Questionnaires des demandes](../backend/questionnaires.md)).
+> La structure des questionnaires est paramétrée côté serveur
+> (cf. [Questionnaires des demandes](../backend/questionnaires.md)).
 
 ## Parcours côté étudiant (demandeur)
 
@@ -19,17 +20,17 @@ Depuis la page **Demandes** :
 2. En cliquant sur **Déposer une nouvelle demande**, il choisit parmi les **campagnes actuellement ouvertes**
    (par exemple : demande handicap, sportif de haut ou bon niveau, artiste confirmé, etc.).
 3. Il complète un **questionnaire multi-étapes** adapté au type de demande :
-   * Les réponses à certaines questions sont **conservées d'une campagne à l'autre** pour éviter les ressaisies lors
-     d'un renouvellement.
-   * Des questions conditionnelles peuvent apparaître selon les réponses choisies (par exemple si l'étudiant souhaite
-     bénéficier d'un accompagnement ou uniquement d'un statut).
-   * Les questions de type pièce justificative permettent le **téléversement de plusieurs fichiers** (analysés par
-     antivirus avant enregistrement).
-   * Un bouton **Besoin d'aide** permet de contacter directement le service par courriel.
+    * Les réponses à certaines questions sont **conservées d'une campagne à l'autre** pour éviter les ressaisies lors
+      d'un renouvellement.
+    * Des questions conditionnelles peuvent apparaître selon les réponses choisies (par exemple si l'étudiant souhaite
+      bénéficier d'un accompagnement ou uniquement d'un statut).
+    * Les questions de type pièce justificative permettent le **téléversement de plusieurs fichiers** (analysés par
+      antivirus avant enregistrement).
+    * Un bouton **Besoin d'aide** permet de contacter directement le service par courriel.
 4. À la dernière étape, la validation du questionnaire dépose la demande (passage à l'état *Réceptionnée*) et
    déclenche un courriel de confirmation.
 
-<!-- ![Questionnaire de demande côté étudiant](images/demande-etudiant-saisie.png) -->
+![Questionnaire de demande côté étudiant](images/demande-etudiant-saisie.png)
 
 ### Suivre sa demande et valider les chartes
 
@@ -63,13 +64,15 @@ L'ouverture d'une demande affiche :
   actions disponibles selon l'état courant et les droits de l'utilisateur, ainsi que les motifs éventuels de
   non-conformité ou de mise en attente de commission.
 * Des **onglets détaillés** :
-  * **Identité** : informations de l'étudiant et commentaire interne sur la demande.
-  * **Étapes du questionnaire** : un onglet par étape, avec un bouton **Éditer le questionnaire** pour les utilisateurs
-    autorisés.
-  * **Pièces justificatives** : ensemble des fichiers déposés.
-  * **Historique des actions** : journal chronologique de tous les changements d'état, de leurs auteurs et commentaires.
+    * **Identité** : informations de l'étudiant et commentaire interne sur la demande.
+    * **Étapes du questionnaire** : un onglet par étape, avec un bouton **Éditer le questionnaire** pour les
+      utilisateurs
+      autorisés.
+    * **Pièces justificatives** : ensemble des fichiers déposés.
+    * **Historique des actions** : journal chronologique de tous les changements d'état, de leurs auteurs et
+      commentaires.
 
-<!-- ![Dossier d'instruction d'une demande](images/demande-instruction.png) -->
+![Dossier d'instruction d'une demande](images/demande-instruction.png)
 
 ## Cycle de vie d'une demande
 
@@ -100,18 +103,18 @@ stateDiagram-v2
 
 ### Détail des états, acteurs et courriels automatiques
 
-| État | Signification | Qui peut déclencher l'étape suivante | Automatismes et courriels |
-|---|---|---|---|
-| **En cours** | Brouillon en cours de saisie par l'étudiant | Demandeur, gestionnaire, renfort | Passe automatiquement à *Refusée* après la date d'archivage de la campagne si non déposée |
-| **Réceptionnée** | Demande déposée | Gestionnaire, renfort (hors visibilité limitée), membre commission (*conformité*) | Courriel de confirmation de réception. Si un n° PSQS de sportif de haut niveau valide est saisi, passage automatique à *Profil validé* |
-| **Non conforme** | Dossier incomplet ou pièce manquante | Demandeur (redépôt), gestionnaire, renfort | Courriel informant l'étudiant des compléments attendus. Passage auto à *Refusée* après date d'archivage |
-| **Conforme** | Dossier complet, prêt pour décision sur le profil | Gestionnaire, membre commission (*attribution profil*) | Si le type de demande ne porte qu'un profil et aucune commission, passage automatique à *Profil validé* |
-| **Attente commission** | Dossier inscrit à l'ordre du jour d'une commission | Gestionnaire, membre commission (*attribution profil*) | — |
-| **Profil validé** | Profil bénéficiaire attribué (état transitoire) | Traitement automatique | Branche automatiquement vers *Attente validation charte*, *Attente validation accompagnement* ou *Validée* |
-| **Attente validation charte** | L'étudiant doit valider une ou plusieurs chartes | Demandeur | Courriel invitant à valider les chartes. Dès validation de toutes les chartes, passage auto à *Attente validation accompagnement* |
-| **Attente validation accompagnement** | En attente de prise de contact / entretien | Gestionnaire / Administrateur | Courriel invitant l'étudiant à prendre contact avec le service |
-| **Validée** | Demande aboutie | État final | **Création automatique du dossier bénéficiaire** (profil, typologies de handicap, dates de validité selon l'année cible, report des coordonnées personnelles et du contact d'urgence) + courriel de confirmation |
-| **Refusée** | Demande rejetée ou archivée sans suite | État final | Courriel de notification de refus |
+| État                                  | Signification                                      | Qui peut déclencher l'étape suivante                                              | Automatismes et courriels                                                                                                                                                                                        |
+|---------------------------------------|----------------------------------------------------|-----------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **En cours**                          | Brouillon en cours de saisie par l'étudiant        | Demandeur, gestionnaire, renfort                                                  | Passe automatiquement à *Refusée* après la date d'archivage de la campagne si non déposée                                                                                                                        |
+| **Réceptionnée**                      | Demande déposée                                    | Gestionnaire, renfort (hors visibilité limitée), membre commission (*conformité*) | Courriel de confirmation de réception. Si un n° PSQS de sportif de haut niveau valide est saisi, passage automatique à *Profil validé*                                                                           |
+| **Non conforme**                      | Dossier incomplet ou pièce manquante               | Demandeur (redépôt), gestionnaire, renfort                                        | Courriel informant l'étudiant des compléments attendus. Passage auto à *Refusée* après date d'archivage                                                                                                          |
+| **Conforme**                          | Dossier complet, prêt pour décision sur le profil  | Gestionnaire, membre commission (*attribution profil*)                            | Si le type de demande ne porte qu'un profil et aucune commission, passage automatique à *Profil validé*                                                                                                          |
+| **Attente commission**                | Dossier inscrit à l'ordre du jour d'une commission | Gestionnaire, membre commission (*attribution profil*)                            | —                                                                                                                                                                                                                |
+| **Profil validé**                     | Profil bénéficiaire attribué (état transitoire)    | Traitement automatique                                                            | Branche automatiquement vers *Attente validation charte*, *Attente validation accompagnement* ou *Validée*                                                                                                       |
+| **Attente validation charte**         | L'étudiant doit valider une ou plusieurs chartes   | Demandeur                                                                         | Courriel invitant à valider les chartes. Dès validation de toutes les chartes, passage auto à *Attente validation accompagnement*                                                                                |
+| **Attente validation accompagnement** | En attente de prise de contact / entretien         | Gestionnaire / Administrateur                                                     | Courriel invitant l'étudiant à prendre contact avec le service                                                                                                                                                   |
+| **Validée**                           | Demande aboutie                                    | État final                                                                        | **Création automatique du dossier bénéficiaire** (profil, typologies de handicap, dates de validité selon l'année cible, report des coordonnées personnelles et du contact d'urgence) + courriel de confirmation |
+| **Refusée**                           | Demande rejetée ou archivée sans suite             | État final                                                                        | Courriel de notification de refus                                                                                                                                                                                |
 
 Pour personnaliser les modèles de courriels associés aux demandes, consultez la documentation
 [Emails](../backend/emails.md).

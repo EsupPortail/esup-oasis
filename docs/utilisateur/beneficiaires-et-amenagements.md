@@ -16,14 +16,14 @@ Accessible aux gestionnaires et administrateurs via **Bénéficiaires › Béné
 * **Création manuelle** : un bouton permet de créer directement un bénéficiaire (en recherchant l'étudiant dans
   l'annuaire) sans passer par le module de demandes.
 
-<!-- ![Liste des bénéficiaires](images/beneficiaires-liste.png) -->
+![Liste des bénéficiaires](images/beneficiaires-liste.png)
 
 ## Fiche individuelle d'un bénéficiaire
 
 L'en-tête de la fiche affiche l'identité de l'étudiant, son gestionnaire référent et ses **tags** (étiquettes
 catégorisées permettant d'organiser et filtrer les dossiers). Le dossier est structuré en plusieurs onglets :
 
-<!-- ![Fiche individuelle d'un bénéficiaire](images/beneficiaire-fiche.png) -->
+![Fiche individuelle d'un bénéficiaire](images/beneficiaire-fiche.png)
 
 ### 1. Identité
 
@@ -96,7 +96,7 @@ Accessibles via **Bénéficiaires › Aménagements par bénéf.** ou **Aménage
 * **Référents de composante** : accèdent directement à cette vue restreinte aux étudiants inscrits dans leur(s)
   composante(s), en lecture seule.
 
-<!-- ![Vue transverse des aménagements](images/amenagements-vue-globale.png) -->
+![Vue transverse des aménagements](images/amenagements-vue-globale.png)
 
 ## Décision d'établissement
 
@@ -113,9 +113,10 @@ Avant validation ou édition, le gestionnaire peut saisir directement sur la dé
   vérification). Si au moins un profil handicap actif du bénéficiaire active l'option *Avis médical requis*, cette date
   est **obligatoire** avant toute édition ou envoi en signature.
 
-> Pour les détails de personnalisation du gabarit et de cette option, voir [Décision d'aménagements](../backend/decision.md).
+> Pour les détails de personnalisation du gabarit et de cette option,
+> voir [Décision d'aménagements](../backend/decision.md).
 
-<!-- ![Onglet Décision d'établissement](images/beneficiaire-decision.png) -->
+![Onglet Décision d'établissement](images/beneficiaire-decision.png)
 
 ### Cycle de vie (édition classique ou signature électronique)
 
@@ -137,22 +138,25 @@ stateDiagram-v2
 ```
 
 * **Mode classique (sans parapheur)** :
-  1. Le gestionnaire vérifie les aménagements, renseigne si besoin la date d'avis médical et les observations, puis
-     **valide la décision** (*Validée*).
-  2. L'administrateur déclenche l'**édition / envoi** (*Édition demandée*) : le PDF est généré en arrière-plan,
-     archivé dans l'onglet *Documents* du bénéficiaire et envoyé par courriel à l'étudiant (ainsi qu'aux éventuels
-     destinataires en copie configurés).
+    1. Le gestionnaire vérifie les aménagements, renseigne si besoin la date d'avis médical et les observations, puis
+       **valide la décision** (*Validée*).
+    2. L'administrateur déclenche l'**édition / envoi** (*Édition demandée*) : le PDF est généré en arrière-plan,
+       archivé dans l'onglet *Documents* du bénéficiaire et envoyé par courriel à l'étudiant (ainsi qu'aux éventuels
+       destinataires en copie configurés).
 * **Mode signature électronique (avec parapheur configuré)** :
-  1. Lorsqu'un circuit de signature est associé à la composante de l'étudiant, la décision est déposée dans le
-     parapheur électronique (état *En signature*).
-  2. **Verrouillage du dossier** : tant que la décision est *En signature* (ou *Refusée*), les aménagements inclus dans
-     la décision et les avis santé ne peuvent plus être modifiés afin de garantir la cohérence avec le document en cours
-     de signature.
-  3. Le suivi de l'état de signature (`En signature`, `Signée`, `Refusée`, `Expirée`, `Erreur`, `Remplacée`) est
-     actualisé automatiquement à intervalle régulier et peut être vérifié à la demande via un bouton dédié.
-  4. Une fois le document **signé**, le PDF signé est archivé dans les documents du bénéficiaire et transmis à
-     l'étudiant (par Oasis ou par le parapheur selon la configuration). En cas de **refus**, le gestionnaire reprend la
-     décision pour la repasser en *Attente de validation* et déverrouiller les modifications.
+    1. Lorsqu'un circuit de signature est associé à la composante de l'étudiant, la décision est déposée dans le
+       parapheur électronique (état *En signature*).
+    2. **Verrouillage du dossier** : tant que la décision est *En signature* (ou *Refusée*), les aménagements inclus
+       dans
+       la décision et les avis santé ne peuvent plus être modifiés afin de garantir la cohérence avec le document en
+       cours
+       de signature.
+    3. Le suivi de l'état de signature (`En signature`, `Signée`, `Refusée`, `Expirée`, `Erreur`, `Remplacée`) est
+       actualisé automatiquement à intervalle régulier et peut être vérifié à la demande via un bouton dédié.
+    4. Une fois le document **signé**, le PDF signé est archivé dans les documents du bénéficiaire et transmis à
+       l'étudiant (par Oasis ou par le parapheur selon la configuration). En cas de **refus**, le gestionnaire reprend
+       la
+       décision pour la repasser en *Attente de validation* et déverrouiller les modifications.
 
 Toute modification ultérieure d'un aménagement inclus dans la décision ou d'un avis santé repasse automatiquement la
 décision à l'état *Attente de validation* afin qu'une nouvelle version puisse être émise.

@@ -13,13 +13,13 @@ Accessible aux planificateurs via **Intervenants** :
 * **Création d'un intervenant** : recherche de l'utilisateur dans l'annuaire et création de sa fiche. Un courriel de
   bienvenue lui est envoyé automatiquement et ses éventuelles données de scolarité sont récupérées.
 * **Fiche intervenant** (volet latéral) composée de 5 onglets :
-  1. **Informations** : coordonnées institutionnelles et personnelles.
-  2. **Campus** : sites sur lesquels l'intervenant peut intervenir.
-  3. **Catégories** : types d'événements que l'intervenant est habilité à assurer (l'attribution de la catégorie
-     *Renfort* associée à un bureau/service confère le rôle *Renfort*).
-  4. **Compétences** : compétences spécifiques (langues, LSF, disciplines, outils, etc.).
-  5. **Validité** : dates de début et de fin d'intervention (un intervenant dont la date de fin est dépassée est
-     considéré comme **archivé**).
+    1. **Informations** : coordonnées institutionnelles et personnelles.
+    2. **Campus** : sites sur lesquels l'intervenant peut intervenir.
+    3. **Catégories** : types d'événements que l'intervenant est habilité à assurer (l'attribution de la catégorie
+       *Renfort* associée à un bureau/service confère le rôle *Renfort*).
+    4. **Compétences** : compétences spécifiques (langues, LSF, disciplines, outils, etc.).
+    5. **Validité** : dates de début et de fin d'intervention (un intervenant dont la date de fin est dépassée est
+       considéré comme **archivé**).
 * **Recherche d'intervenant disponible** : depuis la planification d'un événement, un outil de recherche permet
   d'identifier les intervenants compatibles (campus, catégorie, compétences) et disponibles sur le créneau.
 
@@ -28,14 +28,15 @@ Accessible aux planificateurs via **Intervenants** :
 Accessible via **Planning › Planning des interventions** :
 
 * **Modes d'affichage** :
-  * **Vue calendrier** : Mois, Semaine, 5 jours ou Jour, avec réglage de la densité d'affichage et indicateur visuel de
-    progression de l'affectation des intervenants.
-  * **Vue liste** : tableau paginé des événements sur la période sélectionnée.
+    * **Vue calendrier** : Mois, Semaine, 5 jours ou Jour, avec réglage de la densité d'affichage et indicateur visuel
+      de
+      progression de l'affectation des intervenants.
+    * **Vue liste** : tableau paginé des événements sur la période sélectionnée.
 * **Panneau latéral de filtres** : mini-calendrier de navigation, filtres favoris (planificateurs), statut
   d'affectation (affecté / non affecté), événements annulés, campus, catégories d'événements, gestionnaire,
   bénéficiaire ou intervenant.
 
-<!-- ![Planning des interventions en vue calendrier](images/planning-calendrier.png) -->
+![Planning des interventions en vue calendrier](images/planning-calendrier.png)
 
 ### Créer ou modifier un événement
 
@@ -47,7 +48,7 @@ La fenêtre d'événement est organisée en trois onglets :
 2. **Aménagements d'examens** : sélection des équipements nécessaires (ordinateur, logiciel spécifique, etc.).
 3. **Paiement** : aperçu des informations de tarification (catégorie, taux horaire, durée prise en compte, coût).
 
-<!-- ![Modale de création et édition d'un événement](images/evenement-modale.png) -->
+![Modale de création et édition d'un événement](images/evenement-modale.png)
 
 Règles métier importantes :
 
@@ -74,7 +75,7 @@ notes** transmise au forfait). Elles se gèrent depuis **Planning › Interventi
 * **Date butoir** : la saisie et la modification du volume d'heures ne sont possibles que tant que la période RH n'est
   pas envoyée et que sa date butoir n'est pas dépassée (seule la liste des bénéficiaires reste ajustable ensuite).
 
-<!-- ![Gestion des interventions au forfait](images/interventions-forfait.png) -->
+![Gestion des interventions au forfait](images/interventions-forfait.png)
 
 ## Interventions des renforts
 
@@ -111,4 +112,4 @@ Depuis le menu **Services faits**, chaque intervenant (et renfort) consulte :
 * l'onglet **Historique** : ensemble des relevés de services faits déjà transmis à la RH, avec montant brut indicatif
   et détail ligne par ligne.
 
-<!-- ![Consultation des services faits côté intervenant](images/intervenant-services-faits.png) -->
+![Consultation des services faits côté intervenant](images/intervenant-services-faits.png)

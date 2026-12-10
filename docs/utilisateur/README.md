@@ -1,6 +1,7 @@
 # Oasis — Documentation utilisateur
 
-**Oasis** (**O**util pour l'**A**ccompagnement et le **S**uivi **I**ndividualisé des étudiants à besoins **S**pécifiques)
+**Oasis** (**O**util pour l'**A**ccompagnement et le **S**uivi **I**ndividualisé des étudiants à besoins **S**
+pécifiques)
 est une application web permettant aux établissements d'enseignement supérieur de gérer l'accompagnement personnalisé
 des étudiants à besoins spécifiques (en situation de handicap ou d'incapacité temporaire, sportifs de haut ou bon
 niveau, artistes confirmés, engagés, salariés, etc.).
@@ -59,15 +60,17 @@ Après connexion, l'utilisateur arrive sur son tableau de bord adapté à son r�
 * **Membres de commission** : accès direct à la liste des demandes à instruire.
 * **Référents de composante** : accès direct à la liste des aménagements de leur(s) composante(s).
 
-<!-- ![Tableau de bord gestionnaire](images/tableau-de-bord-gestionnaire.png) -->
+![Tableau de bord gestionnaire](images/tableau-de-bord-gestionnaire.png)
 
 La barre de navigation supérieure regroupe :
 
-* les **menus métier** correspondant au rôle de l'utilisateur (cf. [Rôles et habilitations](roles-et-habilitations.md)) ;
+* les **menus métier** correspondant au rôle de l'utilisateur
+  (cf. [Rôles et habilitations](roles-et-habilitations.md)) ;
 * une **recherche rapide** (pour les planificateurs) permettant de retrouver instantanément un demandeur, un
   bénéficiaire ou un intervenant par nom, prénom ou adresse électronique ;
 * un **centre de notifications** (badge avec compteur) donnant un accès direct aux actions en attente (événements non
-  affectés, interventions renforts à valider, profils à compléter, avis santé attendus, décisions à valider ou à éditer) ;
+  affectés, interventions renforts à valider, profils à compléter, avis santé attendus, décisions à valider ou à
+  éditer) ;
 * les réglages d'**accessibilité**, de **thème** (si activé) et le **menu utilisateur** (*Mon profil*, *Bilans*,
   *Administration*, *Déconnexion*).
 
@@ -80,7 +83,7 @@ enregistrement automatique des préférences :
 * **Polices adaptées à la dyslexie** (Lexend, Arial, OpenDyslexic) ;
 * **Police agrandie**.
 
-<!-- ![Menu accessibilité](images/menu-accessibilite.png) -->
+![Menu accessibilité](images/menu-accessibilite.png)
 
 Si l'établissement a activé le mode sombre, un sélecteur de thème permet de choisir entre **Mode clair**, **Mode
 sombre** et **Identique au système**. Un lien d'évitement *Aller au contenu principal* est également présent en début de
@@ -88,5 +91,5 @@ page pour la navigation au clavier.
 
 ### Pied de page
 
-Le pied de page donne accès à la page d'information **RGPD**, aux **mentions légales et crédits** ainsi qu'aux
-**numéros de version** de l'application.
+Le pied de page donne accès à la page d'information **RGPD**, aux **mentions légales et crédits** ainsi qu'aux **numéros
+de version** de l'application.

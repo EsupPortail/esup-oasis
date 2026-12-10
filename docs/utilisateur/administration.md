@@ -4,7 +4,7 @@ L'écran **Administration** est réservé aux utilisateurs disposant du rôle **
 utilisateur en haut à droite). Il regroupe la gestion des comptes, des référentiels métier, des campagnes, des
 périodes RH et des paramètres de l'application, organisés en 6 rubriques.
 
-<!-- ![Page d'administration](images/administration-accueil.png) -->
+![Page d'administration](images/administration-accueil.png)
 
 ## 1. Utilisateurs
 
@@ -30,23 +30,23 @@ périodes RH et des paramètres de l'application, organisés en 6 rubriques.
 * **Chartes** : rédaction et gestion des chartes associées aux profils bénéficiaires (que les étudiants doivent valider
   avant finalisation de leur demande).
 * **Référentiels sportifs** :
-  * *Disciplines sportives* ;
-  * *Sportifs de haut niveau* (import/gestion de la liste des numéros PSQS permettant la validation automatique du
-    profil) ;
-  * *Clubs sportifs* (témoins *centre de formation* et *professionnel*).
+    * *Disciplines sportives* ;
+    * *Sportifs de haut niveau* (import/gestion de la liste des numéros PSQS permettant la validation automatique du
+      profil) ;
+    * *Clubs sportifs* (témoins *centre de formation* et *professionnel*).
 * **Référentiels artistiques** :
-  * *Disciplines artistiques* ;
-  * *Établissements d'enseignement artistique*.
+    * *Disciplines artistiques* ;
+    * *Établissements d'enseignement artistique*.
 
 ## 3. Bénéficiaires
 
 * **Profils** : gestion des profils bénéficiaires (handicap permanent, incapacité temporaire, sportif de haut/bon
   niveau, artiste, etc.) et de leurs options :
-  * *Avec typologie* : active la saisie des typologies de handicap sur le dossier ;
-  * *Avis médical requis pour éditer la décision d'établissement* (pour les profils handicap) : rend obligatoire la
-    saisie de la date d'avis du médecin avant édition ou envoi en signature de la décision (cf.
-    [Décision d'aménagements](../backend/decision.md)) ;
-  * *Chartes associées* au profil.
+    * *Avec typologie* : active la saisie des typologies de handicap sur le dossier ;
+    * *Avis médical requis pour éditer la décision d'établissement* (pour les profils handicap) : rend obligatoire la
+      saisie de la date d'avis du médecin avant édition ou envoi en signature de la décision (cf.
+      [Décision d'aménagements](../backend/decision.md)) ;
+    * *Chartes associées* au profil.
 * **Typologies de handicap** : référentiel des typologies proposées sur les dossiers bénéficiaires et dans les
   questionnaires.
 * **Aménagements** : gestion des catégories et des types d'aménagements. Chaque type porte des témoins indiquant son
