@@ -108,8 +108,7 @@ class NestedFieldSearchFilter extends AbstractFilter implements ResetInterface
             $parts = explode('.', $targetField);
             $current = array_shift($parts);
 
-            $nextAlias = $queryNameGenerator->generateJoinAlias($current);
-            $queryBuilder->join(sprintf('%s.%s', $alias, $current), $nextAlias);
+            $nextAlias = QueryBuilderJoinHelper::addJoinOnce($queryBuilder, $queryNameGenerator, $alias, $current);
 
             $prefix = match ($prefix) {
                 '' => $current,
@@ -172,9 +171,13 @@ class NestedFieldSearchFilter extends AbstractFilter implements ResetInterface
             try {
                 $val = $this->iriConverter->getResourceFromIri($val);
                 if ($val instanceof Utilisateur) {
-                    $additionalJoinAlias = $queryNameGenerator->generateJoinAlias('utilisateur');
+                    $additionalJoinAlias = QueryBuilderJoinHelper::addJoinOnce(
+                        $queryBuilder,
+                        $queryNameGenerator,
+                        $alias,
+                        $targetField,
+                    );
                     $uidParam = $queryNameGenerator->generateParameterName('uid');
-                    $queryBuilder->join(sprintf('%s.%s', $alias, $targetField), $additionalJoinAlias);
                     $exprs[] = $queryBuilder->expr()->eq(':' . $uidParam, $additionalJoinAlias . '.uid');
                     $queryBuilder->setParameter($uidParam, $val->uid);
                 } else {

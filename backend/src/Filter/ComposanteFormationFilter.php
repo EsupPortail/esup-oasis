@@ -79,10 +79,17 @@ class ComposanteFormationFilter extends AbstractFilter
         $values = $this->cleanValues($value, $property);
 
         $alias = $queryBuilder->getRootAliases()[0];
-        $benefAlias = $queryNameGenerator->generateJoinAlias('beneficiaires');
-        $utilisateurAlias = $queryNameGenerator->generateJoinAlias('utilisateur');
-        $inscriptionsAlias = $queryNameGenerator->generateJoinAlias('inscriptions');
-        $formationAlias = $queryNameGenerator->generateJoinAlias('formation');
+
+        if ($entityClass == Amenagement::class) {
+            $benefAlias = QueryBuilderJoinHelper::addJoinOnce($queryBuilder, $queryNameGenerator, $alias, 'beneficiaires');
+            $utilisateurAlias = QueryBuilderJoinHelper::addJoinOnce($queryBuilder, $queryNameGenerator, $benefAlias, 'utilisateur');
+            $inscriptionsAlias = QueryBuilderJoinHelper::addJoinOnce($queryBuilder, $queryNameGenerator, $utilisateurAlias, 'inscriptions');
+            $formationAlias = QueryBuilderJoinHelper::addJoinOnce($queryBuilder, $queryNameGenerator, $inscriptionsAlias, 'formation');
+        } else {
+            //on est sur Utilisateur
+            $inscriptionsAlias = QueryBuilderJoinHelper::addJoinOnce($queryBuilder, $queryNameGenerator, $alias, 'inscriptions');
+            $formationAlias = QueryBuilderJoinHelper::addJoinOnce($queryBuilder, $queryNameGenerator, $inscriptionsAlias, 'formation');
+        }
 
         $nowParam = $queryNameGenerator->generateParameterName('now');
 
@@ -92,27 +99,6 @@ class ComposanteFormationFilter extends AbstractFilter
             $inscriptionsAlias,
             $inscriptionsAlias,
         );
-
-        if ($entityClass == Amenagement::class) {
-            $queryBuilder
-                ->join(sprintf('%s.beneficiaires', $alias), $benefAlias)
-                ->join(sprintf('%s.utilisateur', $benefAlias), $utilisateurAlias)
-                ->join(
-                    sprintf('%s.inscriptions', $utilisateurAlias),
-                    $inscriptionsAlias,
-                    Join::WITH,
-                    $inscriptionJoinWith,
-                )
-                ->join(sprintf('%s.formation', $inscriptionsAlias), $formationAlias);
-        } else {
-            //on est sur Utilisateur
-            $queryBuilder->join(
-                sprintf('%s.inscriptions', $alias),
-                $inscriptionsAlias,
-                Join::WITH,
-                $inscriptionJoinWith,
-            )->join(sprintf('%s.formation', $inscriptionsAlias), $formationAlias);
-        }
         $exprs = [];
 
         /**
@@ -135,8 +121,13 @@ class ComposanteFormationFilter extends AbstractFilter
             $idParam = $queryNameGenerator->generateParameterName('id');
 
             if ($property == 'composante') {
-                $composanteAlias = $queryNameGenerator->generateJoinAlias('composante');
-                $queryBuilder->leftJoin(sprintf('%s.composante', $formationAlias), $composanteAlias);
+                $composanteAlias = QueryBuilderJoinHelper::addJoinOnce(
+                    $queryBuilder,
+                    $queryNameGenerator,
+                    $formationAlias,
+                    'composante',
+                    Join::LEFT_JOIN,
+                );
                 $exprs[] = $queryBuilder->expr()->eq(':' . $idParam, sprintf('%s.id', $composanteAlias));
             } else {
                 $exprs[] = $queryBuilder->expr()->eq(':' . $idParam, sprintf('%s.id', $formationAlias));
@@ -151,7 +142,10 @@ class ComposanteFormationFilter extends AbstractFilter
 
         $orX = $queryBuilder->expr()->orX();
         $orX->addMultiple($exprs);
-        $queryBuilder->andWhere($orX)->setParameter($nowParam, $this->now());
+        $queryBuilder
+            ->andWhere($inscriptionJoinWith)
+            ->andWhere($orX)
+            ->setParameter($nowParam, $this->now());
     }
 
     /**
