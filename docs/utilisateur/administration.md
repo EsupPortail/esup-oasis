@@ -82,3 +82,7 @@ périodes RH et des paramètres de l'application, organisés en 6 rubriques.
 * **Signature électronique** *(affiché uniquement si un parapheur électronique est configuré)* : consultation du
   parapheur actif, de la fréquence de suivi automatique et paramétrage des **circuits de signature par composante**
   (cf. [Connecteurs — Signature électronique](../backend/connecteurs.md#signature-électronique)).
+
+---
+
+[← 5. Périodes RH, services faits et bilans](rh-et-bilans.md) · [Sommaire](README.md#sommaire)

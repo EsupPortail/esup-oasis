@@ -81,3 +81,7 @@ administrateurs.
 | **Bilan d'activité du service**                                              | Administrateur           | CSV            | Génération asynchrone, filtres multicritères                                    |
 | **Suivi d'activité bénéficiaires / intervenants**                            | Gestionnaire, Admin      | Tableau / CSV  | Filtrable par période, campus, type, profil                                     |
 | **Exports des listes** (bénéficiaires, aménagements, demandes, intervenants) | Selon droits de la liste | CSV            | Respecte les filtres actifs et (pour bénéficiaires) les colonnes personnalisées |
+
+---
+
+[← 4. Intervenants, planning et espaces personnels](intervenants-et-planning.md) · [Sommaire](README.md#sommaire) · [6. Administration et référentiels →](administration.md)

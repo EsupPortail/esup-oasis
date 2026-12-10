@@ -118,3 +118,7 @@ stateDiagram-v2
 
 Pour personnaliser les modèles de courriels associés aux demandes, consultez la documentation
 [Emails](../backend/emails.md).
+
+---
+
+[← 1. Rôles et habilitations](roles-et-habilitations.md) · [Sommaire](README.md#sommaire) · [3. Bénéficiaires, aménagements et décisions d'établissement →](beneficiaires-et-amenagements.md)

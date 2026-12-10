@@ -160,3 +160,7 @@ stateDiagram-v2
 
 Toute modification ultérieure d'un aménagement inclus dans la décision ou d'un avis santé repasse automatiquement la
 décision à l'état *Attente de validation* afin qu'une nouvelle version puisse être émise.
+
+---
+
+[← 2. Gestion des demandes d'accompagnement](demandes.md) · [Sommaire](README.md#sommaire) · [4. Intervenants, planning et espaces personnels →](intervenants-et-planning.md)

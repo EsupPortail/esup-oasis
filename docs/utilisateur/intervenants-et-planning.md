@@ -113,3 +113,7 @@ Depuis le menu **Services faits**, chaque intervenant (et renfort) consulte :
   et détail ligne par ligne.
 
 ![Consultation des services faits côté intervenant](images/intervenant-services-faits.png)
+
+---
+
+[← 3. Bénéficiaires, aménagements et décisions d'établissement](beneficiaires-et-amenagements.md) · [Sommaire](README.md#sommaire) · [5. Périodes RH, services faits et bilans →](rh-et-bilans.md)

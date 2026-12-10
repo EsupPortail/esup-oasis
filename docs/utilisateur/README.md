@@ -93,3 +93,7 @@ page pour la navigation au clavier.
 
 Le pied de page donne accès à la page d'information **RGPD**, aux **mentions légales et crédits** ainsi qu'aux **numéros
 de version** de l'application.
+
+---
+
+[Sommaire](#sommaire) · [1. Rôles et habilitations →](roles-et-habilitations.md)

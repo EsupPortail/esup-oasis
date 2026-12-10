@@ -96,3 +96,7 @@ Les intitulés du menu principal sont personnalisables par l'administrateur (cf.
 En environnement de test ou de pré-production (fonctionnalité désactivée en production), un administrateur peut prendre
 temporairement l'identité d'un autre utilisateur afin de vérifier ce qu'il voit à l'écran. Un bouton **Récupérer mon
 identité** apparaît alors dans le menu utilisateur pour revenir à sa session initiale.
+
+---
+
+[← Accueil](README.md) · [Sommaire](README.md#sommaire) · [2. Gestion des demandes d'accompagnement →](demandes.md)
