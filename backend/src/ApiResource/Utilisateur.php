@@ -176,6 +176,7 @@ final class Utilisateur
     public const string GROUP_OUT = 'utilisateur:out';
     public const string GROUP_IN = 'utilisateur:in';
     public const string AMENAGEMENTS_UTILISATEURS_OUT = 'amenagements_utilisateurs:out';
+    public const string VOIR_BOURSIER = 'VOIR_BOURSIER';
 
     public const string MODIFIER_UTILISATEUR = 'CAN_PATCH_USER';
     public const string VOIR_UTILISATEUR = 'CAN_SEE_USER';
@@ -554,7 +555,7 @@ final class Utilisateur
 
     #[Groups([self::GROUP_OUT])]
     #[ApiProperty(
-        security: "object == null or object.uid == user.getUserIdentifier() or is_granted('ROLE_PLANIFICATEUR')",
+        security: "object == null or object.uid == user.getUserIdentifier() or is_granted('" . self::VOIR_BOURSIER . "')",
     )]
     public ?bool $boursier {
         get {
