@@ -29,9 +29,11 @@ catégorisées permettant d'organiser et filtrer les dossiers). Le dossier est s
 
 * **Coordonnées et informations personnelles** : coordonnées institutionnelles issues du SI de scolarité, coordonnées
   personnelles (téléphone, e-mail personnel) et contact d'urgence.
-* **Scolarité** : inscriptions universitaires synchronisées automatiquement avec le SI de scolarité. En cas
-  d'**inscriptions multiples**, l'inscription principale est mise en évidence. Des données de scolarité complémentaires
-  peuvent également être affichées selon le paramétrage de l'établissement.
+* **Scolarité** : régime d'inscription, **témoin boursier** (*Oui* / *Non*, affiché uniquement si activé par
+  l'établissement pour le rôle de l'utilisateur via `BOURSIER_ROLE`) et inscriptions universitaires synchronisées
+  automatiquement avec le SI de scolarité (avec le **niveau d'études** à côté de chaque formation en cours ou historisée
+  lorsqu'il est fourni). En cas d'**inscriptions multiples**, l'inscription principale est mise en évidence. Des données
+  de scolarité complémentaires peuvent également être affichées selon le paramétrage de l'établissement.
 * **Suivi par le service** : gestionnaire référent, numéro d'anonymat (8 chiffres) et gestion des **profils** attribués
   (un étudiant peut cumuler plusieurs profils datés, avec pour les profils handicap les **typologies de handicap**
   associées) ainsi que les chartes validées.

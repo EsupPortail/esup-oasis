@@ -69,7 +69,10 @@ administrateurs.
   de dates (filtrable par profil bénéficiaire), exportable au format **CSV**.
 * **Bilan d'activité du service** : génération **asynchrone** d'un fichier **CSV** consolidant les bénéficiaires et
   leurs aménagements/activités sur une période donnée, filtrable par gestionnaires, profils, composantes et formations.
-  Les bilans générés sont conservés dans une liste téléchargeable (et supprimables par leur demandeur).
+  Une colonne **Boursier** (*oui* / *non*) y est incluse lorsque l'établissement a activé la visibilité du témoin
+  boursier pour le rôle du demandeur (`BOURSIER_ROLE`, cf.
+  [Connecteurs](../backend/connecteurs.md#données-récupérées)). Les bilans générés sont conservés dans une liste
+  téléchargeable (et supprimables par leur demandeur).
 
 ## Récapitulatif des exports disponibles
 
