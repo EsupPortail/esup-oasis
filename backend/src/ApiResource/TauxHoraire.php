@@ -81,6 +81,7 @@ use Symfony\Component\Validator\Constraints as Assert;
     provider: TauxHoraireProvider::class,
     processor: TauxHoraireProcessor::class,
     stateOptions: new Options(entityClass: \App\Entity\TauxHoraire::class),
+    map: false,
 )]
 #[ApiFilter(TauxHoraireDateFilter::class)]
 class TauxHoraire

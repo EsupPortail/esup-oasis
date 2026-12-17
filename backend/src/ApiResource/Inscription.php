@@ -29,6 +29,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
         security: "is_granted('" . self::VOIR_INSCRIPTION . "', object)",
         provider: InscriptionProvider::class,
         stateOptions: new Options(entityClass: \App\Entity\Inscription::class),
+        map: false,
     ),
 ])]
 final class Inscription

@@ -50,6 +50,7 @@ use Symfony\Component\Serializer\Attribute\Ignore;
     provider: CharteProvider::class,
     processor: CharteProcessor::class,
     stateOptions: new Options(entityClass: \App\Entity\Charte::class),
+    map: false,
 )]
 class Charte
 {

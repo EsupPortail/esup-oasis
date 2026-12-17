@@ -59,6 +59,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
     provider: TelechargementProvider::class,
     processor: TelechargementProcessor::class,
     stateOptions: new Options(entityClass: Fichier::class),
+    map: false,
 )]
 #[NoVirusConstraint]
 #[AllowedFileTypesConstraint]

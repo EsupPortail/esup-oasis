@@ -39,7 +39,7 @@ class EtablissementEnseignementArtistique
 
     #[ORM\Column(options: ['default' => true])]
     #[Map(if: new TargetClass(self::class))]
-    private ?bool $actif = null;
+    private ?bool $actif = true;
 
     /**
      * @var Collection<int, Reponse>

@@ -46,7 +46,7 @@ class ProfilBeneficiaire
 
     #[ORM\Column(options: ['default' => true])]
     #[Map(if: new TargetClass(self::class))]
-    private(set) ?bool $actif = null;
+    private(set) ?bool $actif = true;
 
     #[ORM\OneToMany(mappedBy: 'profil', targetEntity: Beneficiaire::class)]
     #[Map(if: false)]

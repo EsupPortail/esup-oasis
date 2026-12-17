@@ -45,6 +45,7 @@ use Symfony\Component\Serializer\Attribute\Ignore;
     security: "is_granted('ROLE_GESTIONNAIRE')",
     provider: ModificationEtatDemandeProvider::class,
     stateOptions: new Options(entityClass: \App\Entity\ModificationEtatDemande::class),
+    map: false,
 )]
 #[ApiFilter(OrderFilter::class, properties: ['dateModification', 'id'])]
 #[ApiFilter(DateFilter::class, properties: ['dateModification'])]

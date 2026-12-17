@@ -65,6 +65,7 @@ use Symfony\Component\Validator\Constraints as Assert;
     provider: BeneficiaireProfilProvider::class,
     processor: BeneficiaireProfilProcessor::class,
     stateOptions: new Options(entityClass: Beneficiaire::class),
+    map: false,
 )]
 #[ApiFilter(SearchFilter::class, properties: ['profil'])]
 #[ProfilAvecTypologieConstraint(groups: [self::GROUP_VALIDATION_IN])]

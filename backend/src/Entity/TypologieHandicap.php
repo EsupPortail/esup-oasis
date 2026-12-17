@@ -39,7 +39,7 @@ class TypologieHandicap
 
     #[ORM\Column(options: ['default' => true])]
     #[Map(if: new TargetClass(self::class))]
-    private ?bool $actif = null;
+    private ?bool $actif = true;
 
     #[ORM\ManyToMany(targetEntity: Beneficiaire::class, mappedBy: 'typologies')]
     #[Map(if: false)]

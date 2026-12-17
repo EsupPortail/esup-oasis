@@ -36,7 +36,7 @@ class Commission
 
     #[ORM\Column(options: ['default' => true])]
     #[Map(if: new TargetClass(self::class))]
-    private ?bool $actif = null;
+    private ?bool $actif = true;
 
     #[ORM\OneToMany(targetEntity: MembreCommission::class, mappedBy: 'commission', orphanRemoval: true)]
     #[Map(if: false)]

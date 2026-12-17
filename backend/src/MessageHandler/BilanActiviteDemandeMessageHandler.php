@@ -43,7 +43,6 @@ use Psr\Log\LoggerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Clock\ClockAwareTrait;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
-use Symfony\Component\Messenger\Message\RedispatchMessage;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Messenger\Stamp\DelayStamp;
 
@@ -123,7 +122,7 @@ readonly class BilanActiviteDemandeMessageHandler
             $this->logger->error($e->getMessage());
             $this->logger->info($e->getTraceAsString());
             $delay = new DelayStamp(300000); //on réessaye dans 5 minutes
-            $this->messageBus->dispatch(new RedispatchMessage($message), [$delay]);
+            $this->messageBus->dispatch($message, [$delay]);
             return;
         }
         $fichier = new Fichier();

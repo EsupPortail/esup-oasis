@@ -78,6 +78,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
     provider: EntretienProvider::class,
     processor: EntretienProcessor::class,
     stateOptions: new Options(entityClass: \App\Entity\Entretien::class),
+    map: false,
 )]
 #[ApiFilter(OrderFilter::class, properties: ['date'])]
 class Entretien

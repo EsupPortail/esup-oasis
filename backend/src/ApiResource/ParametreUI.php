@@ -39,6 +39,7 @@ use Symfony\Component\Serializer\Attribute\Ignore;
     provider: ParametreUIProvider::class,
     processor: ParametreUIProcessor::class,
     stateOptions: new Options(entityClass: \App\Entity\ParametreUI::class),
+    map: false,
 )]
 class ParametreUI
 {
