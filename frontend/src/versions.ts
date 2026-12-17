@@ -81,6 +81,18 @@ export const VERSIONS: IVersion[] = [
         type: "add",
       },
       {
+        description:
+          "Affichage du niveau d'études à côté de chaque formation dans la fiche du bénéficiaire",
+        roles: [RoleValues.ROLE_GESTIONNAIRE],
+        type: "add",
+      },
+      {
+        description:
+          "Affichage du témoin boursier sur la fiche et dans le bilan d'activité, si activé par l'établissement",
+        roles: [RoleValues.ROLE_ADMIN, RoleValues.ROLE_GESTIONNAIRE],
+        type: "add",
+      },
+      {
         description: "Personnalisation des libellés du menu principal de l'application",
         roles: [RoleValues.ROLE_ADMIN],
         type: "add",
@@ -102,6 +114,11 @@ export const VERSIONS: IVersion[] = [
         description:
           "La saisie d'interventions au forfait reste ouverte toute la journée de la date butoir",
         roles: [RoleValues.ROLE_GESTIONNAIRE, RoleValues.ROLE_RENFORT],
+        type: "fix",
+      },
+      {
+        description: "Un taux horaire reste actif jusqu'à la fin de son dernier jour",
+        roles: [RoleValues.ROLE_ADMIN],
         type: "fix",
       },
     ],
