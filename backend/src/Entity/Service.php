@@ -36,7 +36,7 @@ class Service
 
     #[ORM\Column(options: ['default' => true])]
     #[Map(if: new TargetClass(self::class))]
-    private ?bool $actif = null;
+    private ?bool $actif = true;
 
     #[ORM\ManyToMany(targetEntity: Utilisateur::class, mappedBy: 'services')]
     #[Map(if: false)]

@@ -39,7 +39,7 @@ class TypeEquipement
 
     #[ORM\Column]
     #[Map(if: new TargetClass(self::class))]
-    private ?bool $actif = null;
+    private ?bool $actif = true;
 
     #[ORM\ManyToMany(targetEntity: Evenement::class, mappedBy: 'equipements')]
     #[Map(if: false)]

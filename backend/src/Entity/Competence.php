@@ -36,7 +36,7 @@ class Competence
 
     #[ORM\Column(options: ['default' => true])]
     #[Map(if: new TargetClass(self::class))]
-    private ?bool $actif = null;
+    private ?bool $actif = true;
 
     #[ORM\ManyToMany(targetEntity: Intervenant::class, mappedBy: 'competences')]
     #[Map(if: false)]

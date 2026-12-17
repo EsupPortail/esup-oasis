@@ -39,7 +39,7 @@ class CategorieTag
 
     #[ORM\Column]
     #[Map(if: new TargetClass(self::class))]
-    private ?bool $actif = null;
+    private ?bool $actif = true;
 
     #[ORM\OneToMany(targetEntity: Tag::class, mappedBy: 'categorie')]
     #[Map(if: false)]

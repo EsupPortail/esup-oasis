@@ -35,7 +35,7 @@ class Tag
 
     #[ORM\Column]
     #[Map(if: false)]
-    private ?bool $actif = null;
+    private ?bool $actif = true;
 
     #[ORM\ManyToOne(inversedBy: 'tags')]
     #[ORM\JoinColumn(nullable: false)]
