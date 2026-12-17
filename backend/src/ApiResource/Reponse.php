@@ -50,6 +50,7 @@ use Symfony\Component\Validator\Constraints as Assert;
     openapi: new Operation(tags: ['Demandes']),
     processor: ReponseProcessor::class,
     stateOptions: new Options(entityClass: \App\Entity\Reponse::class),
+    map: false,
 )]
 #[Assert\Expression(
     expression: 'this.countOptionsChoisies() == 0 or this.questionId in this.getQuestionsIdOptions() ',

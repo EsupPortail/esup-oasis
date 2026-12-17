@@ -25,7 +25,6 @@ use Exception;
 use Psr\Log\LoggerInterface;
 use RuntimeException;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
-use Symfony\Component\Messenger\Message\RedispatchMessage;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Messenger\Stamp\DelayStamp;
 
@@ -61,7 +60,7 @@ readonly class DecisionEditionDemandeeMessageHandler
             $this->logger->error($e->getMessage());
             $this->logger->info($e->getTraceAsString());
             $delay = new DelayStamp(3600000); //on réessaye dans une heure
-            $this->messageBus->dispatch(new RedispatchMessage($message), [$delay]);
+            $this->messageBus->dispatch($message, [$delay]);
             return;
         }
 

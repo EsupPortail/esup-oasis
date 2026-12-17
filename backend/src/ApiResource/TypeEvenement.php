@@ -58,6 +58,7 @@ use Symfony\Component\Validator\Constraints as Assert;
     provider: TypeEvenementProvider::class,
     processor: TypeEvenementProcessor::class,
     stateOptions: new Options(entityClass: \App\Entity\TypeEvenement::class),
+    map: false,
 )]
 #[ApiFilter(BooleanFilter::class, properties: ['forfait'])]
 final class TypeEvenement

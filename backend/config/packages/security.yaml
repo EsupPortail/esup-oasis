@@ -35,7 +35,7 @@ security:
   access_control:
     - { path: ^/connect, roles: PUBLIC_ACCESS }
     - { path: ^/$, roles: PUBLIC_ACCESS }
-    - { path: ^/, roles: [ ROLE_USER, ROLE_APPLICATION_CLIENTE ] }
+    - { path: ^/, allow_if: "is_granted('ROLE_USER') or is_granted('ROLE_APPLICATION_CLIENTE')" }
 
   role_hierarchy:
     ROLE_ADMIN: ROLE_GESTIONNAIRE

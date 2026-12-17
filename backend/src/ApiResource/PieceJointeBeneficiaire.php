@@ -60,6 +60,7 @@ use Symfony\Component\Serializer\Attribute\Ignore;
     provider: PieceJointeBeneficiaireProvider::class,
     processor: PieceJointeBeneficiaireProcessor::class,
     stateOptions: new Options(entityClass: \App\Entity\PieceJointeBeneficiaire::class),
+    map: false,
 )]
 #[ApiFilter(PieceJointeBeneficiaireUidFilter::class)]
 class PieceJointeBeneficiaire

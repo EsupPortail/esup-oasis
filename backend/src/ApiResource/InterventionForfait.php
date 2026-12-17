@@ -67,6 +67,7 @@ use Symfony\Component\Validator\Constraints as Assert;
     provider: InterventionForfaitProvider::class,
     processor: InterventionForfaitProcessor::class,
     stateOptions: new Options(entityClass: \App\Entity\InterventionForfait::class),
+    map: false,
 )]
 #[ApiFilter(SearchFilter::class, properties: ['periode', 'type'])]
 #[ApiFilter(NestedUtilisateurFilter::class, properties: [

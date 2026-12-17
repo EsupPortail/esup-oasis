@@ -27,6 +27,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
     ],
     normalizationContext: ['groups' => [self::GROUP_OUT]],
     stateOptions: new Options(entityClass: \App\Entity\Question::class),
+    map: false,
 )]
 class Question
 {

@@ -7,7 +7,7 @@ framework:
       command_bus:
         middleware: # https://symfony.com/doc/current/messenger.html#middleware-doctrine
           - doctrine_ping_connection #ping + reconnect si nécessaire
-          - doctrine_close_connection #disconnect à la fin du traitement
+          - doctrine_dbal_close_connection #disconnect à la fin du traitement
 
 
     transports:

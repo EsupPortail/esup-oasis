@@ -77,6 +77,7 @@ use Symfony\Component\Validator\Constraints as Assert;
     provider: EvenementProvider::class,
     processor: EvenementProcessor::class,
     stateOptions: new Options(entityClass: \App\Entity\Evenement::class),
+    map: false,
 )]
 #[ApiFilter(SearchFilter::class, properties: [
     'type' => 'exact',

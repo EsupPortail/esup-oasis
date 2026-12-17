@@ -34,6 +34,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
     security: 'is_granted("' . \App\Entity\Utilisateur::ROLE_GESTIONNAIRE . '")',
     provider: ParametreProvider::class,
     stateOptions: new Options(entityClass: \App\Entity\Parametre::class),
+    map: false,
 )]
 class Parametre
 {

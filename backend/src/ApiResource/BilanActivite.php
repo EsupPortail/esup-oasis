@@ -62,6 +62,7 @@ use Symfony\Component\Validator\Constraints as Assert;
     provider: BilanActiviteProvider::class,
     processor: BilanActiviteProcessor::class,
     stateOptions: new Options(entityClass: Bilan::class),
+    map: false,
 )]
 #[ApiFilter(OrderFilter::class, properties: ['dateDemande'])]
 #[ApiFilter(NestedUtilisateurFilter::class, properties: ['demandeur' => 'demandeur'])]

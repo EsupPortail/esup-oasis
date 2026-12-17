@@ -21,14 +21,18 @@ use ReflectionProperty;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Serializer\Attribute\Ignore;
 
-#[ApiResource(operations: [
-    new Get(
-        uriTemplate: self::ITEM_URI,
-        uriVariables: ['id', 'questionId'],
-        openapi: false,
-        provider: OptionReponseProvider::class,
-    ),
-], stateOptions: new Options(entityClass: \App\Entity\OptionReponse::class))]
+#[ApiResource(
+    operations: [
+        new Get(
+            uriTemplate: self::ITEM_URI,
+            uriVariables: ['id', 'questionId'],
+            openapi: false,
+            provider: OptionReponseProvider::class,
+        ),
+    ],
+    stateOptions: new Options(entityClass: \App\Entity\OptionReponse::class),
+    map: false,
+)]
 class OptionReponse
 {
     public const string ITEM_URI = '/questions/{questionId}/options/{id}';

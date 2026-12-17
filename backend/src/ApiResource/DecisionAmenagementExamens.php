@@ -47,6 +47,7 @@ use Symfony\Component\Validator\Constraints as Assert;
     provider: DecisionAmenagementExamensProvider::class,
     processor: DecisionAmenagementExamensProcessor::class,
     stateOptions: new Options(entityClass: \App\Entity\DecisionAmenagementExamens::class),
+    map: false,
 )]
 #[DateAvisMedecinRequiseConstraint]
 #[CircuitSignatureConstraint]

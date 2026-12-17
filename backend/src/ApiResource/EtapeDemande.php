@@ -32,6 +32,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
     denormalizationContext: ['groups' => [self::GROUP_IN]],
     provider: EtapeDemandeProvider::class,
     stateOptions: new Options(entityClass: \App\Entity\EtapeDemande::class),
+    map: false,
 )]
 class EtapeDemande
 {

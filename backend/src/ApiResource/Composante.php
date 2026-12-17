@@ -40,6 +40,7 @@ use Symfony\Component\Validator\Constraints as Assert;
     provider: ComposanteProvider::class,
     processor: PatchComposanteProcessor::class,
     stateOptions: new Options(entityClass: \App\Entity\Composante::class),
+    map: false,
 )]
 #[ApiFilter(CaseInsensitiveOrderFilter::class, properties: ['libelle'])]
 #[ApiFilter(PreloadAssociationsFilter::class)]

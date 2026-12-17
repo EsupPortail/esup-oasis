@@ -47,6 +47,7 @@ use Symfony\Component\Validator\Constraints as Assert;
     provider: PeriodeProvider::class,
     processor: PeriodeProcessor::class,
     stateOptions: new Options(entityClass: \App\Entity\PeriodeRH::class),
+    map: false,
 )]
 #[ApiFilter(OrderFilter::class, properties: ['debut'])]
 #[ApiFilter(DateFilter::class, properties: ['butoir'])]

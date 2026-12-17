@@ -51,6 +51,7 @@ use Symfony\Component\Validator\Constraints as Assert;
     provider: ValeurParametreProvider::class,
     processor: ValeurParametreProcessor::class,
     stateOptions: new Options(entityClass: \App\Entity\ValeurParametre::class),
+    map: false,
 )]
 #[Assert\Expression('this.fichier != null or this.valeur != null')]
 class ValeurParametre
