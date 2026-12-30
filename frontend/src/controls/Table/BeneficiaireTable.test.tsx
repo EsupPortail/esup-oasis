@@ -1,7 +1,7 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { renderWithProviders } from "@/test";
-import BeneficiaireTable from "./BeneficiaireTable";
+import BeneficiaireTable, { type FiltreBeneficiaire } from "./BeneficiaireTable";
 import {
   PREF_KEY_COLONNES_BENEFICIAIRES,
   STORAGE_KEY_COLONNES_BENEFICIAIRES,
@@ -12,16 +12,20 @@ import { BENEFICIAIRE_TABLE_COLUMNS_KEYS } from "./BeneficiaireTableColumns";
 const {
   mockUseGetCollectionPaginated,
   mockGetPreferenceArray,
+  mockPreferencesChargees,
   mockGetPreferenceJson,
   mockSetPreferenceJson,
   mockUseGetItem,
   mockAuthUser,
 } = vi.hoisted(() => ({
-  mockUseGetCollectionPaginated: vi.fn(() => ({
+  mockUseGetCollectionPaginated: vi.fn((_options: unknown) => ({
     data: undefined as { items: unknown[]; totalItems: number } | undefined,
     isFetching: false as boolean,
   })),
-  mockGetPreferenceArray: vi.fn(() => []),
+  mockGetPreferenceArray: vi.fn(
+    (): { favori: boolean; filtre: Partial<FiltreBeneficiaire> }[] => [],
+  ),
+  mockPreferencesChargees: vi.fn(() => true),
   mockGetPreferenceJson: vi.fn(() => ({})),
   mockSetPreferenceJson: vi.fn(),
   mockUseGetItem: vi.fn(() => ({ data: undefined as unknown, isLoading: false })),
@@ -52,7 +56,7 @@ vi.mock("@context/utilisateurPreferences/UtilisateurPreferencesProvider", () => 
     getPreferenceArray: mockGetPreferenceArray,
     getPreferenceJson: mockGetPreferenceJson,
     setPreferenceJson: mockSetPreferenceJson,
-    preferencesChargees: true,
+    preferencesChargees: mockPreferencesChargees(),
   }),
 }));
 
@@ -99,10 +103,30 @@ describe("BeneficiaireTable", () => {
     localStorage.clear();
     mockUseGetCollectionPaginated.mockReturnValue({ data: undefined, isFetching: false });
     mockGetPreferenceArray.mockReturnValue([]);
+    mockPreferencesChargees.mockReturnValue(true);
     mockGetPreferenceJson.mockReturnValue({});
     mockAuthUser.isGestionnaire = false;
     mockAuthUser.isAdmin = false;
     mockUseGetItem.mockReturnValue({ data: undefined, isLoading: false });
+  });
+
+  it("conserve le filtre Avis ESE du tableau de bord au chargement du favori", () => {
+    mockPreferencesChargees.mockReturnValue(false);
+    const { rerender } = renderWithProviders(<BeneficiaireTable />, {
+      route: "/beneficiaires?filtreType=etatAvisEse&filtreValeur=EN_ATTENTE",
+    });
+
+    mockGetPreferenceArray.mockReturnValue([{ favori: true, filtre: { etatAvisEse: "AUCUN" } }]);
+    mockPreferencesChargees.mockReturnValue(true);
+    rerender(<BeneficiaireTable />);
+
+    expect(mockUseGetCollectionPaginated.mock.calls.at(-1)?.[0]).toMatchObject({
+      query: {
+        etatAvisEse: "EN_ATTENTE",
+        "beneficiaires.avecAccompagnement": true,
+        page: 1,
+      },
+    });
   });
 
   it("rendu sans données : le tableau s'affiche sans erreur", () => {

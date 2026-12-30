@@ -17,7 +17,6 @@ use ApiPlatform\State\ProviderInterface;
 use App\Filter\BeneficiaireFilter;
 use App\Filter\EtatDecisionAmenagementFilter;
 use App\Repository\UtilisateurRepository;
-use DateTimeImmutable;
 use Symfony\Component\Clock\ClockAwareTrait;
 
 readonly class BeneficiaireProvider implements ProviderInterface
@@ -101,7 +100,9 @@ readonly class BeneficiaireProvider implements ProviderInterface
             $userIds[] = $resource->uid;
         }
 
-        $this->utilisateurRepository->preload($userIds, $associations);
+        if ($userIds !== []) {
+            $this->utilisateurRepository->preload($userIds, $associations);
+        }
 
         return $paginator;
     }

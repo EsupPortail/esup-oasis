@@ -12,7 +12,6 @@
 
 namespace App\ApiResource;
 
-use ApiPlatform\Doctrine\Orm\Filter\BooleanFilter;
 use ApiPlatform\Doctrine\Orm\Filter\ExistsFilter;
 use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
 use ApiPlatform\Doctrine\Orm\State\Options;
@@ -23,6 +22,7 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\OpenApi\Model\Operation;
+use App\Filter\AccompagnementBeneficiaireFilter;
 use App\Filter\BeneficiaireActifTagFilter;
 use App\Filter\BeneficiaireAvecAmenagementEnCoursFilter;
 use App\Filter\BeneficiaireFilter;
@@ -151,7 +151,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ApiFilter(NomGestionnaireFilter::class)]
 #[ApiFilter(IntervenantArchiveFilter::class)]
 #[ApiFilter(CaseInsensitiveOrderFilter::class, properties: ['nom'])]
-#[ApiFilter(BooleanFilter::class, properties: ['beneficiaires.avecAccompagnement'])]
+#[ApiFilter(AccompagnementBeneficiaireFilter::class)]
 #[ApiFilter(NestedFieldSearchFilter::class, properties: [
     'gestionnaire' => [
         'type' => 'string',
@@ -462,7 +462,7 @@ final class Utilisateur
         get {
             $prop = new ReflectionProperty(self::class, 'etatAvisEse');
             if (!$prop->isInitialized($this) && $this->entity !== null) {
-                $this->etatAvisEse = $this->entity->getEtatAvisEse() ?? '';
+                $this->etatAvisEse = $this->entity->getEtatAvisEse();
             }
             return $this->etatAvisEse;
         }

@@ -12,10 +12,15 @@
 
 namespace App\Repository;
 
+use ApiPlatform\Doctrine\Orm\Util\QueryNameGenerator;
+use App\Entity\AvisEse;
 use App\Entity\Beneficiaire;
 use App\Entity\ProfilBeneficiaire;
+use App\Repository\Query\EtatAvisEseQuery;
+use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -94,6 +99,20 @@ class BeneficiaireRepository extends ServiceEntityRepository
             ->setParameter('now', $now);
 
         return $qb->getQuery()->getOneOrNullResult()['nb'];
+    }
+
+    public function countActifsAvecAvisEseEnAttente(DateTimeInterface $now): int
+    {
+        $qb = $this->createQueryBuilder('b')
+            ->select('COUNT(DISTINCT u.id)')
+            ->join('b.utilisateur', 'u')
+            ->andWhere('b.debut <= :jour AND (b.fin IS NULL OR b.fin >= :jour)')
+            ->andWhere('b.avecAccompagnement = true')
+            ->setParameter('jour', DateTimeImmutable::createFromInterface($now), Types::DATE_IMMUTABLE);
+
+        EtatAvisEseQuery::apply($qb, new QueryNameGenerator(), 'u', AvisEse::ETAT_EN_ATTENTE, $now);
+
+        return (int)$qb->getQuery()->getSingleScalarResult();
     }
 
     public function countActifsParProfil(DateTimeInterface $now, int $profilId): int
