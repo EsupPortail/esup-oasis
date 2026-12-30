@@ -138,15 +138,12 @@ class AvisEse
         return !$this->estEnAttente() && $this->estEnCours($pourDate);
     }
 
-    public function estEnCours($pourDate = null): bool
+    public function estEnCours(?DateTimeInterface $pourDate = null): bool
     {
         $debut = $this->getDebut();
         $fin = $this->getFin();
-        if ($pourDate !== null) {
-            return $debut !== null && $pourDate >= $debut && ($fin === null || $pourDate <= $fin);
-        }
+        $jour = ($pourDate ?? $this->now())->format('Y-m-d');
 
-        $jour = $this->now()->format('Y-m-d');
         return $debut !== null && $debut->format('Y-m-d') <= $jour
             && ($fin === null || $fin->format('Y-m-d') > $jour);
     }

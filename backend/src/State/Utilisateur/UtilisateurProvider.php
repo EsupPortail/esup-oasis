@@ -21,6 +21,7 @@ use ApiPlatform\State\ProviderInterface;
 use App\ApiResource\InfoComplementaire;
 use App\ApiResource\Utilisateur;
 use App\Entity\Beneficiaire;
+use App\Filter\EtatAvisEseUtilisateurFilter;
 use App\Service\ErreurLdapException;
 use App\State\DecisionAmenagementExamens\DecisionAmenagementManager;
 use App\State\MappedCollectionPaginator;
@@ -71,7 +72,20 @@ class UtilisateurProvider implements ProviderInterface
         //ici on veut forcer la mise en cache "en masse" des infos complémentaires, pour éviter de nombreuses requêtes séparées
         $this->utilisateurManager->prechargerInfosComplementaires($results);
 
-        return new MappedCollectionPaginator($results, $this->transformWithDecision(...));
+        $etat = $operation->getName() === Utilisateur::BENEFICIAIRE_COLLECTION_URI
+            ? EtatAvisEseUtilisateurFilter::etatValide($context['filters'][EtatAvisEseUtilisateurFilter::PROPERTY] ?? null)
+            : null;
+        if ($etat === null) {
+            return new MappedCollectionPaginator($results, $this->transformWithDecision(...));
+        }
+
+        // La requête a déjà vérifié l'état du jour, même avant le recalcul nocturne.
+        return new MappedCollectionPaginator($results, function (\App\Entity\Utilisateur $entity) use ($etat): Utilisateur {
+            $resource = $this->transformWithDecision($entity);
+            $resource->etatAvisEse = $etat;
+
+            return $resource;
+        });
     }
 
     /**

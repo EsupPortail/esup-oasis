@@ -17,6 +17,7 @@ use App\Entity\AvisEse;
 use App\Entity\Beneficiaire;
 use App\Entity\Composante;
 use App\Entity\DecisionAmenagementExamens;
+use App\Entity\Fichier;
 use App\Entity\Formation;
 use App\Entity\Inscription;
 use App\Entity\TypeAmenagement;
@@ -124,6 +125,43 @@ final class DecisionAmenagementManagerTest extends TestCase
         $beneficiaire = $this->beneficiaire([$this->amenagementDecision($now)], $decision);
 
         $this->manager($now, $repository)->majEtatDecision(
+            $beneficiaire,
+            new DateTimeImmutable(self::START),
+            new DateTimeImmutable(self::END),
+        );
+    }
+
+    public function testAvisUsesSameCalendarDaysWithAndWithoutExplicitDate(): void
+    {
+        $avis = new AvisEse()
+            ->setDebut(new DateTimeImmutable(self::START . ' 14:00:00'))
+            ->setFin(new DateTimeImmutable(self::END . ' 14:00:00'));
+
+        $debut = new DateTimeImmutable(self::START . ' 08:00:00');
+        $clock = new MockClock($debut);
+        $avis->setClock($clock);
+        self::assertTrue($avis->estEnCours());
+        self::assertTrue($avis->estEnCours($debut));
+
+        $fin = new DateTimeImmutable(self::END . ' 08:00:00');
+        $clock->modify(self::END . ' 08:00:00');
+        self::assertFalse($avis->estEnCours());
+        self::assertFalse($avis->estEnCours($fin));
+    }
+
+    public function testRemovesExamDecisionOnAvisEndDateWithoutAccommodation(): void
+    {
+        $beneficiaire = $this->beneficiaireAvecDecision(DecisionAmenagementExamens::ETAT_ATTENTE_VALIDATION_CAS);
+        $beneficiaire->addAvisEse(new AvisEse()
+            ->setDebut(new DateTimeImmutable(self::START))
+            ->setFin(new DateTimeImmutable(self::END))
+            ->setFichier(new Fichier()));
+
+        $repository = $this->createMock(DecisionAmenagementExamensRepository::class);
+        $repository->expects(self::once())->method('remove');
+        $repository->expects(self::never())->method('save');
+
+        $this->manager(self::END . ' 00:00:00', $repository)->majEtatDecision(
             $beneficiaire,
             new DateTimeImmutable(self::START),
             new DateTimeImmutable(self::END),

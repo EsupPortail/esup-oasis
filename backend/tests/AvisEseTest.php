@@ -45,7 +45,10 @@ class AvisEseTest extends ApiTestCaseCustom
         };
 
         $avisIds = [];
+        $etatInitial = $beneficiaire->getEtatAvisEse();
         try {
+            // Simule un état précalculé qui n'a pas encore été actualisé.
+            $beneficiaire->setEtatAvisEse(AvisEse::ETAT_EN_COURS);
             $avisSansFichier = (new AvisEse())
                 ->setUtilisateur($beneficiaire)
                 ->setLibelle('Avis ESE sans fichier')
@@ -81,6 +84,7 @@ class AvisEseTest extends ApiTestCaseCustom
             $em->flush();
             $assertEtat(AvisEse::ETAT_EN_ATTENTE);
         } finally {
+            $em->getRepository(Utilisateur::class)->findOneBy(['uid' => 'beneficiaire'])->setEtatAvisEse($etatInitial);
             foreach ($avisIds as $id) {
                 $avis = $em->find(AvisEse::class, $id);
                 if ($avis !== null) {

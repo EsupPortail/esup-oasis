@@ -26,7 +26,15 @@ class EtatAvisEseUtilisateurFilter extends AbstractFilter
 {
     use ClockAwareTrait;
 
-    protected const string PROPERTY = 'etatAvisEse';
+    public const string PROPERTY = 'etatAvisEse';
+
+    public static function etatValide(mixed $value): ?string
+    {
+        return match ($value) {
+            AvisEse::ETAT_EN_COURS, AvisEse::ETAT_EN_ATTENTE, AvisEse::ETAT_AUCUN => $value,
+            default => null,
+        };
+    }
 
     protected function filterProperty(
         string $property,
@@ -37,9 +45,8 @@ class EtatAvisEseUtilisateurFilter extends AbstractFilter
         ?Operation $operation = null,
         array $context = [],
     ): void {
-        $etats = [AvisEse::ETAT_EN_COURS, AvisEse::ETAT_EN_ATTENTE, AvisEse::ETAT_AUCUN];
-
-        if ($property !== self::PROPERTY || !in_array($value, $etats, true)) {
+        $etat = self::etatValide($value);
+        if ($property !== self::PROPERTY || $etat === null) {
             return;
         }
 
@@ -47,7 +54,7 @@ class EtatAvisEseUtilisateurFilter extends AbstractFilter
             $queryBuilder,
             $queryNameGenerator,
             $queryBuilder->getRootAliases()[0],
-            $value,
+            $etat,
             $this->now(),
         );
     }

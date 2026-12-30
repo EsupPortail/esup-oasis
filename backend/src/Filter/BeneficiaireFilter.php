@@ -19,10 +19,8 @@ use ApiPlatform\Metadata\IriConverterInterface;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\OpenApi\Model\Parameter;
 use App\Entity\Utilisateur;
-use Doctrine\ORM\Query\Expr\Join;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
-use Exception;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Clock\ClockAwareTrait;
 use Symfony\Component\Serializer\NameConverter\NameConverterInterface;
@@ -58,51 +56,33 @@ class BeneficiaireFilter extends AbstractFilter
             return;
         }
 
-        $alias = $queryBuilder->getRootAliases()[0];
-        $beneficiaireAlias = $queryNameGenerator->generateJoinAlias('beneficiaire');
+        $beneficiaireAlias = QueryBuilderJoinHelper::addJoinOnce(
+            $queryBuilder,
+            $queryNameGenerator,
+            $queryBuilder->getRootAliases()[0],
+            'beneficiaires',
+        );
 
-        $withCondition = '1 = 1';
         if ($value['date'] ?? false) {
             $nowParam = $queryNameGenerator->generateParameterName('now');
-            $withCondition = sprintf(
-                '%s.debut <= :%s and (%s.fin >= :%s or %s.fin is null)',
-                $beneficiaireAlias,
-                $nowParam,
-                $beneficiaireAlias,
-                $nowParam,
-                $beneficiaireAlias,
-            );
-            $queryBuilder->setParameter($nowParam, $value['date']);
-
-            $avecAccompagnement = match ($context['filters']['beneficiaires.avecAccompagnement'] ?? null) {
-                true, 'true', '1', 1 => true,
-                false, 'false', '0', 0 => false,
-                default => null,
-            };
-            if ($avecAccompagnement !== null) {
-                $accompagnementParam = $queryNameGenerator->generateParameterName('avecAccompagnement');
-                $withCondition .= " and $beneficiaireAlias.avecAccompagnement = :$accompagnementParam";
-                $queryBuilder->setParameter($accompagnementParam, $avecAccompagnement);
-            }
+            $queryBuilder
+                ->andWhere("$beneficiaireAlias.debut <= :$nowParam")
+                ->andWhere("($beneficiaireAlias.fin >= :$nowParam OR $beneficiaireAlias.fin IS NULL)")
+                ->setParameter($nowParam, $value['date']);
         } else {
             if ($value['avant'] ?? false) {
                 $avantParam = $queryNameGenerator->generateParameterName('avant');
-                $withCondition .= sprintf(' and %s.debut < :%s', $beneficiaireAlias, $avantParam);
-                $queryBuilder->setParameter($avantParam, $value['avant']);
+                $queryBuilder
+                    ->andWhere("$beneficiaireAlias.debut < :$avantParam")
+                    ->setParameter($avantParam, $value['avant']);
             }
             if ($value['apres'] ?? false) {
                 $apresParam = $queryNameGenerator->generateParameterName('apres');
-                $withCondition .= sprintf(
-                    ' and (%s.fin > :%s or %s.fin is null)',
-                    $beneficiaireAlias,
-                    $apresParam,
-                    $beneficiaireAlias,
-                );
-                $queryBuilder->setParameter($apresParam, $value['apres']);
+                $queryBuilder
+                    ->andWhere("($beneficiaireAlias.fin > :$apresParam OR $beneficiaireAlias.fin IS NULL)")
+                    ->setParameter($apresParam, $value['apres']);
             }
         }
-
-        $queryBuilder->join($alias . '.beneficiaires', $beneficiaireAlias, Join::WITH, $withCondition);
 
         if ($value['profil'] ?? false) {
             try {

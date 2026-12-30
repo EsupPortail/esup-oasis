@@ -13,11 +13,54 @@
 namespace App\Tests;
 
 use ApiPlatform\Symfony\Bundle\Test\Response;
+use App\Entity\Beneficiaire;
 use App\Entity\Utilisateur;
 use DateTime;
+use DateTimeImmutable;
 
 class UtilisateursTest extends ApiTestCaseCustom
 {
+    public function testAccompagnementAndDateMatchTheSameBeneficiaryRecord(): void
+    {
+        $client = $this->createClientWithCredentials('admin');
+        $client->disableReboot();
+        $em = static::getContainer()->get('doctrine')->getManager();
+        $user = $em->getRepository(Utilisateur::class)->findOneBy(['uid' => 'beneficiaire']);
+        $current = $user->getBeneficiaires()->first();
+        $previous = new Beneficiaire()
+            ->setUtilisateur($user)
+            ->setProfil($current->getProfil())
+            ->setGestionnaire($current->getGestionnaire())
+            ->setDebut(new DateTimeImmutable('2019-01-01'))
+            ->setFin(new DateTimeImmutable('2019-12-31'))
+            ->setAvecAccompagnement(true);
+        $current->setAvecAccompagnement(false);
+        $em->persist($previous);
+        $em->flush();
+        $previousId = $previous->getId();
+        $currentId = $current->getId();
+
+        try {
+            $date = 'filtreBeneficiaire[date]=2025-01-01';
+            $support = 'beneficiaires.avecAccompagnement=true';
+            foreach (["$date&$support", "$support&$date"] as $query) {
+                $client->request('GET', '/beneficiaires?' . $query);
+                self::assertResponseIsSuccessful();
+                $members = $client->getResponse()->toArray()['hydra:member'];
+                self::assertNotContains('/utilisateurs/beneficiaire', array_column($members, '@id'));
+            }
+
+            $client->request('GET', "/beneficiaires?$date&beneficiaires.avecAccompagnement=false");
+            self::assertResponseIsSuccessful();
+            $members = $client->getResponse()->toArray()['hydra:member'];
+            self::assertContains('/utilisateurs/beneficiaire', array_column($members, '@id'));
+        } finally {
+            $em->remove($em->find(Beneficiaire::class, $previousId));
+            $em->find(Beneficiaire::class, $currentId)->setAvecAccompagnement(true);
+            $em->flush();
+        }
+    }
+
     public function testRenfortCanListPlanificateurs(): void
     {
         $client = $this->createClientWithCredentials('renfort');
